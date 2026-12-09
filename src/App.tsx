@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -32,6 +33,13 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      {/* Standard-Beschreibung für Seiten ohne eigene. Gleicher Text wie in index.html; Seiten mit eigener Beschreibung überschreiben ihn. */}
+      <Helmet>
+        <meta
+          name="description"
+          content="Premium Schwimmschule in Berlin. Vom Seepferdchen bis zur perfekten Kraultechnik. Kleine Gruppen, 32°C warmes Wasser."
+        />
+      </Helmet>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
