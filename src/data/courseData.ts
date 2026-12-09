@@ -191,7 +191,7 @@ export const coursesByTab: Record<CourseTab, Course[]> = {
       text: "Schwimmen lernen oder die Technik verbessern – in einer Gruppe nur für Frauen, in ruhiger Atmosphäre und in deinem Tempo.",
       details:
         "Schwimmkurse nur für Frauen, für Anfängerinnen und für Fortgeschrittene. Du lernst die Grundlagen oder arbeitest an Technik, Sicherheit und Ausdauer. Gut zu wissen: Die Kurse werden von Trainerinnen und Trainern geleitet.",
-      highlights: ["Gruppe nur für Frauen", "Anfängerinnen und Fortgeschrittene", "Kleine Gruppe"],
+      highlights: ["Nur für Frauen ab 16 Jahren", "Anfängerinnen und Fortgeschrittene", "Kleine Gruppe"],
     },
     {
       icon: CalendarDays,

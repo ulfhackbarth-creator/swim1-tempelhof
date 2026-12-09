@@ -141,7 +141,7 @@ const courses = [
         name: "Woman Only",
         key: "woman-only",
         interest: "erwachsene",
-        desc: "Nur für Frauen – Anfängerinnen und Fortgeschrittene.",
+        desc: "Nur für Frauen ab 16 Jahren – Anfängerinnen und Fortgeschrittene.",
       },
       {
         name: "Intensivkurs Erwachsene",
