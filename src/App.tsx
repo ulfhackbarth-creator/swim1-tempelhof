@@ -14,6 +14,8 @@ import Schwerin from "./pages/standorte/Schwerin";
 import Wildau from "./pages/standorte/Wildau";
 import Bremen from "./pages/standorte/Bremen";
 import Erlangen from "./pages/standorte/Erlangen";
+import WellenflitzerStandort from "./pages/standorte/WellenflitzerStandort";
+import { alleStandorte } from "./data/standorteData";
 import Standorte from "./pages/Standorte";
 import Impressum from "./pages/legal/Impressum";
 import Datenschutz from "./pages/legal/Datenschutz";
@@ -43,6 +45,12 @@ const App = () => (
           <Route path="/standorte/wildau" element={<Wildau />} />
           <Route path="/standorte/bremen" element={<Bremen />} />
           <Route path="/standorte/erlangen" element={<Erlangen />} />
+          {/* Standorte mit Direktbuchung (WellenFlitzer) – Liste in src/data/standorteData.ts */}
+          {alleStandorte
+            .filter((s) => s.modus === "buchung")
+            .map((s) => (
+              <Route key={s.slug} path={s.route} element={<WellenflitzerStandort slug={s.slug} />} />
+            ))}
           <Route path="/standorte" element={<Standorte />} />
           {/* Legacy routes → permanent redirects */}
           <Route path="/schwerin" element={<Navigate to="/standorte/schwerin" replace />} />

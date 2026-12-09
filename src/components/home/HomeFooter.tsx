@@ -1,5 +1,6 @@
 import { Waves } from "lucide-react";
 import { Link } from "react-router-dom";
+import { standorte } from "@/data/standorteData";
 
 const scrollTop = () => window.scrollTo({ top: 0 });
 
@@ -19,35 +20,59 @@ const HomeFooter = () => (
         <div>
           <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">Kurse</h4>
           <nav className="flex flex-col gap-2 text-sm text-slate-400">
-            <Link to="/kurse/wassergewoehnung" onClick={scrollTop} className="hover:text-white transition-colors">Baby und Kleinkinder</Link>
-            <Link to="/kurse/kinderschwimmen" onClick={scrollTop} className="hover:text-white transition-colors">Kinderschwimmen</Link>
-            <Link to="/kurse/erwachsene" onClick={scrollTop} className="hover:text-white transition-colors">Erwachsenenschwimmen</Link>
-            <Link to="/kurse/aquafitness" onClick={scrollTop} className="hover:text-white transition-colors">Aquafitness</Link>
-            <Link to="/kurse/reha" onClick={scrollTop} className="hover:text-white transition-colors">Aqua Reha</Link>
+            <Link to="/kurse/wassergewoehnung" onClick={scrollTop} className="hover:text-white transition-colors">
+              Baby und Kleinkinder
+            </Link>
+            <Link to="/kurse/kinderschwimmen" onClick={scrollTop} className="hover:text-white transition-colors">
+              Kinderschwimmen
+            </Link>
+            <Link to="/kurse/erwachsene" onClick={scrollTop} className="hover:text-white transition-colors">
+              Erwachsenenschwimmen
+            </Link>
+            <Link to="/kurse/aquafitness" onClick={scrollTop} className="hover:text-white transition-colors">
+              Aquafitness
+            </Link>
+            <Link to="/kurse/reha" onClick={scrollTop} className="hover:text-white transition-colors">
+              Aqua Reha
+            </Link>
           </nav>
         </div>
 
         <div>
           <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">Standorte</h4>
           <nav className="flex flex-col gap-2 text-sm text-slate-400">
-            <Link to="/standorte/berlin-tempelhof" onClick={scrollTop} className="hover:text-white transition-colors">Berlin-Tempelhof</Link>
-            <Link to="/standorte/schwerin" onClick={scrollTop} className="hover:text-white transition-colors">Schwerin</Link>
-            <Link to="/standorte/wildau" onClick={scrollTop} className="hover:text-white transition-colors">Wildau</Link>
-            <Link to="/standorte/bremen" onClick={scrollTop} className="hover:text-white transition-colors">Bremen</Link>
-            <Link to="/standorte/erlangen" onClick={scrollTop} className="hover:text-white transition-colors">Erlangen</Link>
-            <Link to="/standorte" onClick={scrollTop} className="hover:text-white transition-colors font-medium">Alle Standorte</Link>
+            {standorte.map((s) => (
+              <Link key={s.route} to={s.route} onClick={scrollTop} className="hover:text-white transition-colors">
+                {s.name}
+              </Link>
+            ))}
+            <Link to="/standorte" onClick={scrollTop} className="hover:text-white transition-colors font-medium">
+              Alle Standorte
+            </Link>
           </nav>
         </div>
 
         <div>
           <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">Unternehmen</h4>
           <nav className="flex flex-col gap-2 text-sm text-slate-400">
-            <Link to="/ueber-uns" onClick={scrollTop} className="hover:text-white transition-colors">Über uns</Link>
-            <Link to="/faq" onClick={scrollTop} className="hover:text-white transition-colors">FAQ</Link>
-            <Link to="/kontakt" onClick={scrollTop} className="hover:text-white transition-colors">Kontakt</Link>
-            <Link to="/impressum" onClick={scrollTop} className="hover:text-white transition-colors">Impressum</Link>
-            <Link to="/datenschutz" onClick={scrollTop} className="hover:text-white transition-colors">Datenschutz</Link>
-            <Link to="/agb" onClick={scrollTop} className="hover:text-white transition-colors">AGB</Link>
+            <Link to="/ueber-uns" onClick={scrollTop} className="hover:text-white transition-colors">
+              Über uns
+            </Link>
+            <Link to="/faq" onClick={scrollTop} className="hover:text-white transition-colors">
+              FAQ
+            </Link>
+            <Link to="/kontakt" onClick={scrollTop} className="hover:text-white transition-colors">
+              Kontakt
+            </Link>
+            <Link to="/impressum" onClick={scrollTop} className="hover:text-white transition-colors">
+              Impressum
+            </Link>
+            <Link to="/datenschutz" onClick={scrollTop} className="hover:text-white transition-colors">
+              Datenschutz
+            </Link>
+            <Link to="/agb" onClick={scrollTop} className="hover:text-white transition-colors">
+              AGB
+            </Link>
           </nav>
         </div>
       </div>

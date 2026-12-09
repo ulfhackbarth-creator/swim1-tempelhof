@@ -1,21 +1,40 @@
 import { useState, useEffect, useRef, useLayoutEffect, useCallback } from "react";
-import { Waves, Activity, HeartPulse, PersonStanding, Droplets, Menu, X, MapPin, HelpCircle, Users, Mail, ChevronDown } from "lucide-react";
+import {
+  Waves,
+  Activity,
+  HeartPulse,
+  PersonStanding,
+  Droplets,
+  Menu,
+  X,
+  MapPin,
+  HelpCircle,
+  Users,
+  Mail,
+  ChevronDown,
+} from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import StandortDropdown from "@/components/StandortDropdown";
-import { standorte } from "@/data/standorteData";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { standorte, alleStandorte, markenLabel } from "@/data/standorteData";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const HEADER_BG = "#0C2D48";
 
 const chips = [
-  { id: "wassergewoehnung", label: "Baby & Kleinkinder", mobileLabel: "Baby & Kleinkinder", Icon: Droplets, path: "/kurse/wassergewoehnung" },
-  { id: "kinderschwimmen", label: "Kinderschwimmen", mobileLabel: "Kinder", Icon: Waves, path: "/kurse/kinderschwimmen" },
+  {
+    id: "wassergewoehnung",
+    label: "Baby & Kleinkinder",
+    mobileLabel: "Baby & Kleinkinder",
+    Icon: Droplets,
+    path: "/kurse/wassergewoehnung",
+  },
+  {
+    id: "kinderschwimmen",
+    label: "Kinderschwimmen",
+    mobileLabel: "Kinder",
+    Icon: Waves,
+    path: "/kurse/kinderschwimmen",
+  },
   { id: "erwachsene", label: "Erwachsene", mobileLabel: "Erwachsene", Icon: PersonStanding, path: "/kurse/erwachsene" },
   { id: "fitness", label: "Aquafitness", mobileLabel: "Fitness", Icon: Activity, path: "/kurse/aquafitness" },
   { id: "reha", label: "Aqua Reha", mobileLabel: "Reha", Icon: HeartPulse, path: "/kurse/reha" },
@@ -29,7 +48,15 @@ const menuLinks = [
 
 const SCROLL_KEY = "chip-scroll-left";
 
-const CollapsibleSection = ({ title, defaultOpen = false, children }: { title: string; defaultOpen?: boolean; children: React.ReactNode }) => {
+const CollapsibleSection = ({
+  title,
+  defaultOpen = false,
+  children,
+}: {
+  title: string;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}) => {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <div className="border-b border-slate-100">
@@ -40,11 +67,7 @@ const CollapsibleSection = ({ title, defaultOpen = false, children }: { title: s
         {title}
         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
-      {open && (
-        <div className="px-6 pb-4 space-y-1">
-          {children}
-        </div>
-      )}
+      {open && <div className="px-6 pb-4 space-y-1">{children}</div>}
     </div>
   );
 };
@@ -56,7 +79,7 @@ const GlobalHeader = () => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const isHome = location.pathname === "/";
-  const activeStandort = standorte.find((s) => location.pathname.startsWith(s.route));
+  const activeStandort = alleStandorte.find((s) => location.pathname.startsWith(s.route));
   const standortLabel = activeStandort ? activeStandort.name : "Standorte";
 
   // Hide-on-scroll-down, show-on-scroll-up
@@ -118,8 +141,7 @@ const GlobalHeader = () => {
 
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        const scrollLeft =
-          activeTab.offsetLeft - container.offsetWidth / 2 + activeTab.offsetWidth / 2;
+        const scrollLeft = activeTab.offsetLeft - container.offsetWidth / 2 + activeTab.offsetWidth / 2;
         container.scrollTo({ left: scrollLeft, behavior: "smooth" });
       });
     });
@@ -171,15 +193,29 @@ const GlobalHeader = () => {
                     <Link
                       key={s.route}
                       to={s.route}
-                      onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0 }); }}
+                      onClick={() => {
+                        setMenuOpen(false);
+                        window.scrollTo({ top: 0 });
+                      }}
                       className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-[#0C2D48] transition-colors text-sm font-medium"
                     >
-                      <MapPin className="w-4 h-4 text-slate-400" /> {s.name}
+                      <MapPin className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                      <span className="flex flex-col">
+                        <span>{s.name}</span>
+                        <span className="text-xs font-normal text-slate-400">
+                          {s.marke === "wellenflitzer"
+                            ? `${markenLabel(s.marke)} · Kurse & Buchung`
+                            : (s.hinweis ?? s.center)}
+                        </span>
+                      </span>
                     </Link>
                   ))}
                   <Link
                     to="/standorte"
-                    onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0 }); }}
+                    onClick={() => {
+                      setMenuOpen(false);
+                      window.scrollTo({ top: 0 });
+                    }}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-primary font-semibold hover:bg-slate-50 transition-colors text-sm mt-1 border-t border-slate-100 pt-3"
                   >
                     Alle Standorte →
@@ -192,7 +228,10 @@ const GlobalHeader = () => {
                     <Link
                       key={chip.id}
                       to={chip.path}
-                      onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0 }); }}
+                      onClick={() => {
+                        setMenuOpen(false);
+                        window.scrollTo({ top: 0 });
+                      }}
                       className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-[#0C2D48] transition-colors text-sm font-medium"
                     >
                       <chip.Icon className="w-4 h-4 text-slate-400" />
@@ -207,7 +246,9 @@ const GlobalHeader = () => {
                     <Link
                       key={link.label}
                       to={link.href}
-                      onClick={() => { setMenuOpen(false); }}
+                      onClick={() => {
+                        setMenuOpen(false);
+                      }}
                       className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-[#0C2D48] transition-colors text-sm font-medium"
                     >
                       <link.Icon className="w-4 h-4 text-slate-400" />
@@ -232,7 +273,9 @@ const GlobalHeader = () => {
             <Link
               key={chip.id}
               to={chip.path}
-              ref={(el) => { chipRefs.current[chip.id] = el; }}
+              ref={(el) => {
+                chipRefs.current[chip.id] = el;
+              }}
               onClick={() => {
                 saveScroll();
                 window.scrollTo({ top: 0, behavior: "smooth" });
