@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alle Seiten, die Suchmaschinen finden sollen. Ausgeblendete Standorte (aktiv: false in src/data/standorteData.ts) stehen hier nicht.
+     Bei neuen oder entfallenen Seiten nachziehen. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://swim1.de/</loc></url>
+  <url><loc>https://swim1.de/standorte</loc></url>
+  <url><loc>https://swim1.de/standorte/berlin-grunewald</loc></url>
+  <url><loc>https://swim1.de/standorte/berlin-weissensee</loc></url>
+  <url><loc>https://swim1.de/standorte/berlin-heiligensee</loc></url>
+  <url><loc>https://swim1.de/standorte/berlin-rahnsdorf</loc></url>
+  <url><loc>https://swim1.de/standorte/berlin-karlshorst</loc></url>
+  <url><loc>https://swim1.de/standorte/berlin-tempelhof</loc></url>
+  <url><loc>https://swim1.de/kurse/wassergewoehnung</loc></url>
+  <url><loc>https://swim1.de/kurse/kinderschwimmen</loc></url>
+  <url><loc>https://swim1.de/kurse/erwachsene</loc></url>
+  <url><loc>https://swim1.de/kurse/aquafitness</loc></url>
+  <url><loc>https://swim1.de/kurse/reha</loc></url>
+  <url><loc>https://swim1.de/ueber-uns</loc></url>
+  <url><loc>https://swim1.de/faq</loc></url>
+  <url><loc>https://swim1.de/kontakt</loc></url>
+</urlset>
