@@ -21,7 +21,8 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-import TestimonialCard from "@/components/TestimonialCard";
+import GoogleBewertungen from "@/components/Testimonials";
+import { googleGesamt } from "@/data/testimonialData";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -39,6 +40,7 @@ import { MobileStickyCTA } from "@/components/MobileStickyCTA";
 import {
   standortVonSlug,
   bietetKurs,
+  nurBuchbareKurse,
   buchungsLink,
   standortBuchungsLink,
   meldeBuchungsKlick,
@@ -60,12 +62,14 @@ const courses = [
         key: "babyschwimmen",
         interest: "baby",
         desc: "Ab 3 Monaten – spielerisch das Wasser entdecken.",
+        descBuchung: "Ab 1,5 Monaten – mit einem Elternteil im Wasser.",
       },
       {
         name: "Eltern-Kind-Kurse",
         key: "eltern-kind-kurse",
         interest: "baby",
         desc: "Ab 1 Jahr – gemeinsam mit Mama oder Papa.",
+        descBuchung: "1,5 bis 4 Jahre – gemeinsam mit Mama oder Papa.",
       },
     ],
     courseKeys: ["babyschwimmen", "eltern-kind", "wassergewoehnung", "wassergewöhnung"],
@@ -82,6 +86,12 @@ const courses = [
         interest: "seepferdchen",
         desc: "Ab 3,5 Jahren – der erste Schritt zum sicheren Schwimmer.",
       },
+      {
+        name: "Seepferdchen privat",
+        key: "seepferdchen-privat",
+        interest: "seepferdchen",
+        desc: "Ab 3,5 Jahren – höchstens 3 Kinder je Trainer.",
+      },
       { name: "Bronze", key: "bronze", interest: "fortgeschrittene", desc: "Aufbaukurs nach dem Seepferdchen." },
       {
         name: "Silber",
@@ -91,13 +101,28 @@ const courses = [
       },
       { name: "Gold", key: "gold", interest: "fortgeschrittene", desc: "Das höchste Jugendschwimmabzeichen." },
       {
+        name: "Jugendkurs",
+        key: "jugendkurs",
+        interest: "fortgeschrittene",
+        desc: "12 bis 15 Jahre – für Anfänger und Fortgeschrittene.",
+      },
+      {
         name: "Ferienintensivkurse",
         key: "ferienintensivkurse",
         interest: "seepferdchen",
         desc: "Tägliche Einheiten in den Schulferien.",
       },
     ],
-    courseKeys: ["seepferdchen", "bronze", "silber", "gold", "ferienintensivkurse", "kinderschwimmen"],
+    courseKeys: [
+      "seepferdchen",
+      "seepferdchen-privat",
+      "bronze",
+      "silber",
+      "gold",
+      "jugendkurs",
+      "ferienintensivkurse",
+      "kinderschwimmen",
+    ],
   },
   {
     id: "erwachsene",
@@ -112,8 +137,28 @@ const courses = [
         desc: "Schwimmen lernen – behutsam und ohne Zuschauer.",
       },
       { name: "Technik", key: "technik", interest: "erwachsene", desc: "Kraulen lernen und Technik verbessern." },
+      {
+        name: "Woman Only",
+        key: "woman-only",
+        interest: "erwachsene",
+        desc: "Nur für Frauen – Anfängerinnen und Fortgeschrittene.",
+      },
+      {
+        name: "Intensivkurs Erwachsene",
+        key: "intensivkurs-erwachsene",
+        interest: "erwachsene",
+        desc: "Ab 14 Jahren – fünf Einheiten in einer Woche.",
+      },
     ],
-    courseKeys: ["anfängerschwimmen", "anfaengerschwimmen", "technik", "erwachsene", "erwachsenenschwimmen"],
+    courseKeys: [
+      "anfängerschwimmen",
+      "anfaengerschwimmen",
+      "technik",
+      "woman-only",
+      "intensivkurs-erwachsene",
+      "erwachsene",
+      "erwachsenenschwimmen",
+    ],
   },
   {
     id: "aquafitness",
@@ -155,7 +200,7 @@ const trustStats = [
   { value: "32 °C", label: "Wassertemperatur" },
   { value: "5:1", label: "Betreuungsverhältnis" },
   { value: "100 %", label: "Eigene Becken" },
-  { value: "4,9 ★", label: "Google Bewertung" },
+  { value: `${googleGesamt.note} ★`, label: `${markenLabel("wellenflitzer")} bei Google` },
 ];
 
 /* ─── TYPES ─── */
@@ -168,7 +213,10 @@ export interface LocationConfig {
   heroBadge?: string;
   heroSubline?: string;
   locationInfo: { icon: LucideIcon; title: string; text: string }[];
-  testimonials: { name: string; location: string; text: string; course: string; stars: number }[];
+  /** Nicht mehr angezeigt: Die Seite zeigt nur noch echte Google-Bewertungen (src/data/testimonialData.ts). */
+  testimonials?: { name: string; location: string; text: string; course: string; stars: number }[];
+  /** Preisübersicht unter der Kursliste (nur Standorte mit Direktbuchung). */
+  preise?: { stand: string; zeilen: { label: string; preis: string }[]; hinweise: string[] };
   faqs: { q: string; a: string }[];
   waitlistCount: string;
   /** Eigene Kennzahlen für die blaue Leiste; ohne Angabe gelten die Standardwerte. */
@@ -211,12 +259,20 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
   const alleKurseLink = standort ? standortBuchungsLink(standort) : null;
 
   const sichtbareKurse = useMemo(() => {
-    if (!standort || !istBuchung) return courses;
+    // Ohne Stammdaten und an Wartelisten-Standorten: Grundprogramm ohne die nur buchbaren Kurse.
+    if (!standort || !istBuchung) {
+      return courses.map((c) => ({
+        ...c,
+        subCourses: c.subCourses.filter((sub) => !nurBuchbareKurse.includes(sub.key as KursKey)),
+      }));
+    }
     return courses
       .map((c) => ({
         ...c,
         ohneUnterkurse: c.subCourses.length === 0,
-        subCourses: c.subCourses.filter((sub) => bietetKurs(standort, sub.key as KursKey)),
+        subCourses: c.subCourses
+          .filter((sub) => bietetKurs(standort, sub.key as KursKey))
+          .map((sub) => ({ ...sub, desc: ("descBuchung" in sub && sub.descBuchung) || sub.desc })),
       }))
       .filter((c) => (c.ohneUnterkurse ? bietetKurs(standort, c.id as KursKey) : c.subCourses.length > 0));
   }, [standort, istBuchung]);
@@ -755,6 +811,26 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
               </p>
             </div>
           )}
+
+          {istBuchung && config.preise && (
+            <div className="mt-10 bg-white rounded-[2rem] border-2 border-slate-200 shadow-xl shadow-slate-200/40 p-6 md:p-8">
+              <h3 className="text-xl font-bold text-slate-900 mb-1">Preise</h3>
+              <p className="text-sm text-slate-500 mb-5">Stand {config.preise.stand}</p>
+              <dl className="divide-y divide-slate-100">
+                {config.preise.zeilen.map((z) => (
+                  <div key={z.label} className="flex items-baseline justify-between gap-4 py-3">
+                    <dt className="text-slate-700">{z.label}</dt>
+                    <dd className="font-bold text-slate-900 whitespace-nowrap">{z.preis}</dd>
+                  </div>
+                ))}
+              </dl>
+              {config.preise.hinweise.map((h) => (
+                <p key={h} className="text-sm text-slate-500 mt-3 leading-relaxed">
+                  {h}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -778,37 +854,7 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
       </div>
 
       {/* ═══════════ 4. TESTIMONIALS ═══════════ */}
-      {config.testimonials.length > 0 && (
-        <section className="pb-16 pt-4 md:pb-32 md:pt-8 bg-[#0C2D48]">
-          <div className="max-w-6xl mx-auto px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, ease: "easeOut" }}
-              className="text-center mb-12 md:mb-20"
-            >
-              <h2 className="text-4xl font-bold tracking-tight text-white mb-4">Das sagen andere Eltern & Schwimmer</h2>
-              <p className="text-white/70 font-medium">Über 4,9 Sterne von glücklichen Eltern & Schwimmern</p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              {config.testimonials.map((t, i) => (
-                <TestimonialCard
-                  key={t.name}
-                  text={t.text}
-                  name={t.name}
-                  location={t.location}
-                  course={t.course}
-                  stars={t.stars}
-                  index={i}
-                  variant="dark"
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <GoogleBewertungen standortSlug={standort?.marke === "wellenflitzer" ? config.slug : undefined} />
 
       {/* ═══════════ 5. WARTELISTEN-FORMULAR ═══════════ */}
       {!istBuchung && (

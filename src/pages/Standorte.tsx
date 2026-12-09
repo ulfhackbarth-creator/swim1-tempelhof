@@ -4,6 +4,7 @@ import { ShieldCheck, Building2, Thermometer } from "lucide-react";
 import GlobalHeader from "@/components/home/GlobalHeader";
 import HomeFooter from "@/components/home/HomeFooter";
 import { standorte, markenLabel } from "@/data/standorteData";
+import { googleGesamt } from "@/data/testimonialData";
 import { StandortKarte, WellenflitzerHinweis } from "@/components/standorte/StandortKarten";
 
 const swim1Standorte = standorte.filter((s) => s.marke === "swim1");
@@ -14,7 +15,7 @@ const stats = [
   { value: "32 °C", label: "WASSERTEMPERATUR" },
   { value: "5:1", label: "BETREUUNGSVERHÄLTNIS" },
   { value: "100 %", label: "EIGENE BECKEN" },
-  { value: "4,9 ★", label: "GOOGLE BEWERTUNG" },
+  { value: `${googleGesamt.note} ★`, label: `GOOGLE · ${googleGesamt.anzahl} BEWERTUNGEN` },
 ];
 
 const features = [

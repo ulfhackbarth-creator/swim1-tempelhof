@@ -1,46 +1,65 @@
-import type { CourseTab } from "@/types/course";
+/**
+ * Echte Google-Bewertungen der WellenFlitzer-Standorte.
+ *
+ * Noten und Anzahl: abgelesen in den Google-Profilen der fünf Standorte, Stand siehe GOOGLE_STAND.
+ * Texte: die Google-Bewertungen, die WellenFlitzer auf der eigenen Startseite (wellenflitzer.com) zeigt.
+ * Namen sind auf Vorname und Anfangsbuchstabe gekürzt, "…" kennzeichnet eine gekürzte Bewertung.
+ * Hier nur echte, belegte Bewertungen eintragen – keine erfundenen Stimmen.
+ */
 
-type Testimonial = { text: string; name: string; location: string };
+/** Tag, an dem Noten und Anzahl bei Google abgelesen wurden. Bei jeder Aktualisierung mit ändern. */
+export const GOOGLE_STAND = "09.12.2026";
 
-export const testimonialsByTab: Record<CourseTab, { title: string; items: Testimonial[] }> = {
-  kinderschwimmen: {
-    title: "Das sagen andere Eltern",
-    items: [
-      { text: "Mia hatte panische Angst, wenn auch nur ein Tropfen Wasser in ihr Gesicht kam. Nach nur sechs Wochen bei SWIM1 springt sie lachend vom Beckenrand. Die Trainer haben ein echtes Wunder vollbracht.", name: "Sarah T.", location: "Mutter von Mia (4)" },
-      { text: "Beide Kinder haben hier schwimmen gelernt – vom Seepferdchen bis Gold. Die Geduld und Herzlichkeit der Trainer hat uns als Familie tief beeindruckt.", name: "Julia R.", location: "Mutter von Lina (6) und Tom (8)" },
-      { text: "Unser Sohn hatte null Vertrauen ins Wasser. Heute schwimmt er seine Bahnen allein. Dieses Selbstvertrauen ist unbezahlbar.", name: "Michael T.", location: "Vater von Jonas (5)" },
-    ],
-  },
-  wassergewoehnung: {
-    title: "Das sagen andere Eltern",
-    items: [
-      { text: "Das 32 Grad warme Wasser ist ein Traum. Unser Sohn liebt die ruhige Atmosphäre und wir als Eltern fühlen uns in jeder Sekunde sicher aufgehoben. Ein Highlight unserer Woche.", name: "Julian M.", location: "Vater von Leo (1)" },
-      { text: "Die Kursleiterin geht so liebevoll mit den Kleinen um. Unsere Tochter strahlt jedes Mal, wenn sie ins Wasser darf. Eine wunderbare Erfahrung für uns beide.", name: "Anna S.", location: "Mutter von Emma (8 Monate)" },
-      { text: "Toll, wie spielerisch die Wassergewöhnung abläuft. Man merkt, dass die Trainer echte Erfahrung mit Babys haben und jedes Kind individuell begleiten.", name: "Carolin F.", location: "Mutter von Leni (14 Monate)" },
-    ],
-  },
-  erwachsene: {
-    title: "Das sagen unsere erwachsenen Teilnehmer",
-    items: [
-      { text: "Ich habe mich mit 45 Jahren endlich getraut, richtig schwimmen zu lernen. Die Geduld und Diskretion des Trainers haben mir vom ersten Tag an die Scham genommen.", name: "Michael K.", location: "Anfängerkurs" },
-      { text: "Der Technikkurs war genau das, was ich gesucht habe. Mein Kraulstil hat sich enorm verbessert – und das in einem Umfeld, in dem man sich wirklich wohlfühlt.", name: "Sarah W.", location: "Technikkurs" },
-      { text: "Die geschützte Atmosphäre ohne Zuschauer war für mich entscheidend. Hier konnte ich endlich ohne Scham lernen. Das hat mein Leben verändert.", name: "Thomas H.", location: "Anfängerkurs" },
-    ],
-  },
-  fitness: {
-    title: "Das sagen unsere Teilnehmer",
-    items: [
-      { text: "Ich hätte nie gedacht, dass Training im Wasser so intensiv sein kann! Nach jeder Stunde fühle ich mich großartig – und meine Gelenke danken es mir.", name: "Martina S.", location: "Aquafitness" },
-      { text: "Wegen meiner Knieprobleme kann ich nicht mehr joggen. Aquafitness gibt mir die Bewegung zurück, die ich so vermisst habe – voller Freude.", name: "Peter W.", location: "Aquafitness" },
-      { text: "Die Trainerin bringt so viel Energie mit. Man merkt gar nicht, wie die Zeit vergeht. Sport mit Spaß – genau das hat mir gefehlt.", name: "Elena K.", location: "Aquafitness" },
-    ],
-  },
-  reha: {
-    title: "Erfahrungen unserer Kursteilnehmer",
-    items: [
-      { text: "Nach meiner Hüft-OP war das Training im Wasser die Rettung. Ich konnte Bewegungen machen, die an Land undenkbar waren. Die Therapeuten haben mich Schritt für Schritt begleitet.", name: "Klaus D.", location: "Aqua Reha" },
-      { text: "Meine Rückenschmerzen sind durch den Kurs deutlich besser geworden. Die individuelle Betreuung gibt mir das Vertrauen, dass ich in guten Händen bin.", name: "Renate H.", location: "Aqua Reha" },
-      { text: "Von der ersten Verordnung bis zur letzten Stunde – ich habe mich hier sicher und gut aufgehoben gefühlt. Echte Fürsorge.", name: "Dieter M.", location: "Aqua Reha" },
-    ],
-  },
+export interface GoogleNote {
+  /** Note mit Komma, z. B. "4,8" */
+  note: string;
+  anzahl: number;
+  /** Link auf das Google-Profil mit allen Bewertungen */
+  url: string;
+}
+
+/** Google-Note je Standort (Schlüssel = slug aus standorteData.ts). */
+export const googleNoten: Record<string, GoogleNote> = {
+  "berlin-grunewald": { note: "4,6", anzahl: 144, url: "https://www.google.com/maps?cid=10624421332087271411" },
+  "berlin-weissensee": { note: "4,8", anzahl: 44, url: "https://www.google.com/maps?cid=8617125626571734429" },
+  "berlin-heiligensee": { note: "5,0", anzahl: 7, url: "https://www.google.com/maps?cid=9695163669530918468" },
+  "berlin-rahnsdorf": { note: "4,7", anzahl: 19, url: "https://www.google.com/maps?cid=11487944457943947762" },
+  "berlin-karlshorst": { note: "5,0", anzahl: 111, url: "https://www.google.com/maps?cid=3435289502993248040" },
 };
+
+/** Alle fünf Standorte zusammen: Summe der Bewertungen und nach Anzahl gewichteter Schnitt. */
+export const googleGesamt = { note: "4,8", anzahl: 325 };
+
+export interface GoogleBewertung {
+  name: string;
+  sterne: number;
+  text: string;
+}
+
+export const googleBewertungen: GoogleBewertung[] = [
+  {
+    name: "TVV M.",
+    sterne: 5,
+    text: "Beste Swimmingpool für Kinder und sehr nette Mitarbeiter ich empfehle.🤍",
+  },
+  {
+    name: "Emine A.",
+    sterne: 5,
+    text: "Sehr empfehlenswert. Mein Tochter ist sehr zufrieden👍 Tolle Leistung …",
+  },
+  {
+    name: "Sönke R.",
+    sterne: 5,
+    text: "Abed und seine Kollegen sind sehr behutsam und zielführend im Unterricht von Schwimmanfängern (, natürlich nicht nur!). Meine Tochter war vorher in mehreren (...naja, zwei :-)) Schwimmschulen und konnte dort ihr Angst vor Wasser nicht …",
+  },
+  {
+    name: "Miray C.",
+    sterne: 5,
+    text: "Super Team :) Werde aufjedenfall weiter empfehlen Macht sehr Spaß und fühle mich sehr sicher.",
+  },
+  {
+    name: "Ja F.",
+    sterne: 5,
+    text: "Ich kann nicht genug lobende Worte für die Schwimmschule WellenFlitzer finden. Die Schwimmlehrer sind hoch qualifiziert und einfühlsam und schaffen es, die Kinder zu motivieren und zu ermutigen. Besonders gefällt mir, dass die Gruppen klein gehalten sind, sodass auf jedes Kind individuell eingegangen",
+  },
+];

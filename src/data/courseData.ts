@@ -1,8 +1,33 @@
 import type { CourseTab } from "@/types/course";
 import type { LucideIcon } from "lucide-react";
-import { Fish, Medal, Trophy, Sun, Baby, Users, LifeBuoy, Timer, Dumbbell, HeartPulse } from "lucide-react";
+import {
+  Fish,
+  Medal,
+  Trophy,
+  Sun,
+  Baby,
+  Users,
+  LifeBuoy,
+  Timer,
+  Dumbbell,
+  HeartPulse,
+  Star,
+  Waves,
+  Heart,
+  CalendarDays,
+} from "lucide-react";
 
-export const heroContent: Record<CourseTab, { video: string | string[]; mobileVideo?: string | string[]; poster?: string; mobilePoster?: string; headline: string; subtext: string }> = {
+export const heroContent: Record<
+  CourseTab,
+  {
+    video: string | string[];
+    mobileVideo?: string | string[];
+    poster?: string;
+    mobilePoster?: string;
+    headline: string;
+    subtext: string;
+  }
+> = {
   kinderschwimmen: {
     video: "/videos/kinderschwimmen_desktop.mp4",
     poster: "/videos/kinderschwimmen_desktop_poster.jpg",
@@ -57,77 +82,146 @@ export type Course = {
 export const coursesByTab: Record<CourseTab, Course[]> = {
   kinderschwimmen: [
     {
-      icon: Fish, tag: "Abzeichen", name: "Seepferdchen",
+      icon: Fish,
+      tag: "Abzeichen",
+      name: "Seepferdchen",
       text: "Der erste echte Schritt: Dein Kind lernt die Grundlagen des Schwimmens – Brustschwimmen, Tauchen, Sprung vom Beckenrand. Sicher und selbstbewusst.",
-      details: "Im Seepferdchen-Kurs lernen Kinder ab 3,5 Jahren die Grundlagen des Schwimmens. Ziel ist es, 25 Meter ohne Hilfe zu schwimmen und einen Gegenstand aus schultertiefem Wasser zu holen.",
+      details:
+        "Im Seepferdchen-Kurs lernen Kinder ab 3,5 Jahren die Grundlagen des Schwimmens. Ziel ist es, 25 Meter ohne Hilfe zu schwimmen und einen Gegenstand aus schultertiefem Wasser zu holen.",
       highlights: ["Ab 3,5 Jahren", "Max. 6 Kinder pro Gruppe", "Inkl. Schwimmabzeichen"],
     },
     {
-      icon: Medal, tag: "Abzeichen", name: "Bronze",
+      icon: Star,
+      tag: "Kleinstgruppe",
+      name: "Seepferdchen privat",
+      text: "Höchstens drei Kinder je Trainer. Mehr Zeit für jedes Kind, mehr Ruhe und Hilfe genau dort, wo sie gebraucht wird.",
+      details:
+        "Der Seepferdchen-Kurs in der Kleinstgruppe: Maximal drei Kinder üben mit einem Trainer. Jedes Kind lernt im eigenen Tempo, der Trainer geht direkt auf Stärken und Unsicherheiten ein. Ziel ist das Seepferdchen-Abzeichen.",
+      highlights: ["Maximal 3 Kinder je Trainer", "Ab 3,5 Jahren", "Ziel: Seepferdchen"],
+    },
+    {
+      icon: Medal,
+      tag: "Abzeichen",
+      name: "Bronze",
       text: "Technik festigen, Ausdauer aufbauen, Sicherheit im Wasser weiter stärken – auf dem Weg zum Bronzeabzeichen.",
-      details: "Im Bronze-Kurs wird die Schwimmtechnik gefestigt. Dein Kind lernt 200 m in max. 15 Minuten zu schwimmen, vom Beckenrand zu springen und 2 m tief zu tauchen.",
+      details:
+        "Im Bronze-Kurs wird die Schwimmtechnik gefestigt. Dein Kind lernt 200 m in max. 15 Minuten zu schwimmen, vom Beckenrand zu springen und 2 m tief zu tauchen.",
       highlights: ["Nach Seepferdchen", "200 m Schwimmen", "Sprung & Tauchen"],
     },
     {
-      icon: Medal, tag: "Abzeichen", name: "Silber",
+      icon: Medal,
+      tag: "Abzeichen",
+      name: "Silber",
       text: "Für Kinder, die bereits sicher schwimmen und ihre Fähigkeiten weiter ausbauen wollen. Richtung Silberabzeichen.",
-      details: "Im Silber-Kurs trainieren Kinder Ausdauer und erweiterte Techniken. 400 m Schwimmen in max. 25 Minuten, 10 m Streckentauchen und ein Sprung aus 3 m Höhe gehören dazu.",
+      details:
+        "Im Silber-Kurs trainieren Kinder Ausdauer und erweiterte Techniken. 400 m Schwimmen in max. 25 Minuten, 10 m Streckentauchen und ein Sprung aus 3 m Höhe gehören dazu.",
       highlights: ["400 m Schwimmen", "10 m Streckentauchen", "Sprung aus 3 m Höhe"],
     },
     {
-      icon: Trophy, tag: "Abzeichen", name: "Gold",
+      icon: Trophy,
+      tag: "Abzeichen",
+      name: "Gold",
       text: "Das Goldabzeichen ist mehr als ein Abzeichen – es ist der Beweis, dass dein Kind wirklich sicher und ausdauernd schwimmen kann.",
-      details: "Das Goldabzeichen ist die Königsdisziplin: 600 m in max. 24 Minuten, 25 m Streckentauchen und Transportschwimmen. Für Kinder, die echte Sicherheit im Wasser bewiesen haben.",
+      details:
+        "Das Goldabzeichen ist die Königsdisziplin: 600 m in max. 24 Minuten, 25 m Streckentauchen und Transportschwimmen. Für Kinder, die echte Sicherheit im Wasser bewiesen haben.",
       highlights: ["600 m Schwimmen", "25 m Streckentauchen", "Transportschwimmen"],
     },
     {
-      icon: Sun, tag: "Ferien", name: "Ferienintensivkurse",
+      icon: Waves,
+      tag: "12 bis 15 Jahre",
+      name: "Jugendkurs",
+      text: "Zu alt für den Kinderkurs, zu jung für den Erwachsenenkurs? Hier lernen und trainieren Jugendliche unter sich.",
+      details:
+        "Für Jugendliche von 12 bis 15 Jahren, vom Anfänger bis zum fortgeschrittenen Schwimmer. Die Trainer holen jeden dort ab, wo er steht: Wasserlage, Atmung, Koordination, Ausdauer und saubere Technik.",
+      highlights: ["12 bis 15 Jahre", "Anfänger und Fortgeschrittene", "Kleine Gruppe"],
+    },
+    {
+      icon: Sun,
+      tag: "Ferien",
+      name: "Ferienintensivkurse",
       text: "Intensiv, kompakt, effektiv: In den Schulferien täglich schwimmen – und in kurzer Zeit echte Fortschritte machen.",
-      details: "Jeden Tag eine Stunde Schwimmunterricht – ideal für schnelle Fortschritte in den Ferien. Ob Seepferdchen oder Aufbaukurs, hier wird intensiv und mit viel Spaß trainiert.",
+      details:
+        "Jeden Tag eine Stunde Schwimmunterricht – ideal für schnelle Fortschritte in den Ferien. Ob Seepferdchen oder Aufbaukurs, hier wird intensiv und mit viel Spaß trainiert.",
       highlights: ["Tägliche Einheiten", "Alle Levels", "In den Schulferien"],
     },
   ],
   wassergewoehnung: [
     {
-      icon: Baby, tag: "Ab 3 Monate", name: "Babyschwimmen",
+      icon: Baby,
+      tag: "Ab 3 Monate",
+      name: "Babyschwimmen",
       text: "Dein Baby entdeckt das Wasser – in deiner Nähe, in warmem Wasser, in kleinen Gruppen. Gemeinsame Zeit, die Vertrauen schafft.",
-      details: "Babyschwimmen fördert die motorische Entwicklung und stärkt die Bindung zwischen Eltern und Kind. In 32 °C warmem Wasser entdecken Babys spielerisch das Element Wasser.",
+      details:
+        "Babyschwimmen fördert die motorische Entwicklung und stärkt die Bindung zwischen Eltern und Kind. In 32 °C warmem Wasser entdecken Babys spielerisch das Element Wasser.",
       highlights: ["Ab 3 Monaten", "Mit Mama oder Papa", "32 °C Wassertemperatur"],
     },
     {
-      icon: Users, tag: "Ab 1 Jahr", name: "Eltern-Kind-Kurse",
+      icon: Users,
+      tag: "Ab 1 Jahr",
+      name: "Eltern-Kind-Kurse",
       text: "Wasser erleben, Bindung stärken, erste Bewegungen üben – gemeinsam mit dir als Elternteil.",
-      details: "Kleinkinder ab 1 Jahr erkunden gemeinsam mit einem Elternteil das Wasser. Mit altersgerechten Spielen und Übungen wird Vertrauen aufgebaut und erste Schwimmbewegungen geübt.",
+      details:
+        "Kleinkinder ab 1 Jahr erkunden gemeinsam mit einem Elternteil das Wasser. Mit altersgerechten Spielen und Übungen wird Vertrauen aufgebaut und erste Schwimmbewegungen geübt.",
       highlights: ["Ab 1 Jahr", "Spielerisches Lernen", "Vertrauensaufbau im Wasser"],
     },
   ],
   erwachsene: [
     {
-      icon: LifeBuoy, tag: "Für Anfänger", name: "Anfängerschwimmen",
+      icon: LifeBuoy,
+      tag: "Für Anfänger",
+      name: "Anfängerschwimmen",
       text: "Du hast nie richtig schwimmen gelernt – oder es liegt lange zurück. Wir begleiten dich von Grund auf, ohne Druck und ohne Zuschauer.",
-      details: "Der perfekte Einstieg für Erwachsene, die noch nicht schwimmen können oder Angst vor dem Wasser haben. In kleinen Gruppen und ohne Zuschauer lernst du die Grundlagen sicher und entspannt.",
+      details:
+        "Der perfekte Einstieg für Erwachsene, die noch nicht schwimmen können oder Angst vor dem Wasser haben. In kleinen Gruppen und ohne Zuschauer lernst du die Grundlagen sicher und entspannt.",
       highlights: ["Kleine Gruppen (max. 8)", "Ohne Zuschauer", "Behutsamer Aufbau"],
     },
     {
-      icon: Timer, tag: "Für Fortgeschrittene", name: "Technik",
+      icon: Timer,
+      tag: "Für Fortgeschrittene",
+      name: "Technik",
       text: "Du schwimmst bereits, willst aber effizienter und sicherer werden. Wir arbeiten gezielt an Technik, Wasserlage und Ausdauer.",
-      details: "Verbessere deine Schwimmtechnik gezielt: Kraulschwimmen, Wasserlage, Atmung und Ausdauer. Unser Trainer gibt dir individuelles Feedback für spürbare Fortschritte.",
+      details:
+        "Verbessere deine Schwimmtechnik gezielt: Kraulschwimmen, Wasserlage, Atmung und Ausdauer. Unser Trainer gibt dir individuelles Feedback für spürbare Fortschritte.",
       highlights: ["Kraul- & Brusttechnik", "Individuelles Feedback", "Für alle Fitnesslevel"],
+    },
+    {
+      icon: Heart,
+      tag: "Nur für Frauen",
+      name: "Woman Only",
+      text: "Schwimmen lernen oder die Technik verbessern – in einer Gruppe nur für Frauen, in ruhiger Atmosphäre und in deinem Tempo.",
+      details:
+        "Schwimmkurse nur für Frauen, für Anfängerinnen und für Fortgeschrittene. Du lernst die Grundlagen oder arbeitest an Technik, Sicherheit und Ausdauer. Gut zu wissen: Die Kurse werden von Trainerinnen und Trainern geleitet.",
+      highlights: ["Gruppe nur für Frauen", "Anfängerinnen und Fortgeschrittene", "Kleine Gruppe"],
+    },
+    {
+      icon: CalendarDays,
+      tag: "Eine Woche",
+      name: "Intensivkurs Erwachsene",
+      text: "Fünf Einheiten in einer Woche: der Anfängerkurs kompakt, wenn im Alltag kein fester Wochentermin passt.",
+      details:
+        "Der Anfängerkurs für Erwachsene als Blockkurs: fünf Einheiten von Montag bis Freitag in einer festen, kleinen Gruppe. Vorkenntnisse brauchst du nicht. Im Buchungsportal stehen die Termine bei den Intensivkursen. Wie schnell du schwimmen lernst, ist bei jedem Menschen anders – eine Garantie nach einer Woche gibt es nicht.",
+      highlights: ["5 Einheiten in einer Woche", "Ab 14 Jahren", "Ohne Vorkenntnisse"],
     },
   ],
   fitness: [
     {
-      icon: Dumbbell, tag: "Alle Level", name: "Aquafitness",
+      icon: Dumbbell,
+      tag: "Alle Level",
+      name: "Aquafitness",
       text: "Bewegung im Wasser, die dir guttut. Gelenkschonend, in kleiner Gruppe, mit Trainern, die dabei sind.",
-      details: "Aquafitness bietet ein effektives Ganzkörper-Workout, das Gelenke schont und gleichzeitig Kraft, Ausdauer und Beweglichkeit trainiert. Ideal für alle, die Spaß an Bewegung im Wasser haben.",
+      details:
+        "Aquafitness bietet ein effektives Ganzkörper-Workout, das Gelenke schont und gleichzeitig Kraft, Ausdauer und Beweglichkeit trainiert. Ideal für alle, die Spaß an Bewegung im Wasser haben.",
       highlights: ["Gelenkschonend", "Max. 8 Teilnehmer", "Für jedes Fitnesslevel"],
     },
   ],
   reha: [
     {
-      icon: HeartPulse, tag: "Auf Rezept", name: "Aquareha",
+      icon: HeartPulse,
+      tag: "Auf Rezept",
+      name: "Aquareha",
       text: "Gezielte Bewegung im Wasser – nach Verletzungen, bei Gelenkbeschwerden oder auf ärztliche Empfehlung. Von den gesetzlichen Krankenkassen anerkannt.",
-      details: "Aquareha ist ein medizinisch begleitetes Rehabilitationstraining im Wasser. Es hilft bei Gelenkbeschwerden, nach Operationen oder Verletzungen – verordnungsfähig auf Rezept.",
+      details:
+        "Aquareha ist ein medizinisch begleitetes Rehabilitationstraining im Wasser. Es hilft bei Gelenkbeschwerden, nach Operationen oder Verletzungen – verordnungsfähig auf Rezept.",
       highlights: ["Auf ärztliches Rezept", "Krankenkassen-anerkannt", "Medizinisch begleitet"],
     },
   ],

@@ -1,85 +1,103 @@
+import { Star, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { Star, Quote } from "lucide-react";
+import TestimonialCard from "@/components/TestimonialCard";
+import { GOOGLE_STAND, googleBewertungen, googleGesamt, googleNoten } from "@/data/testimonialData";
+import { markenLabel, standortVonSlug } from "@/data/standorteData";
 
-const testimonials = [
-  {
-    name: "Sarah T.",
-    location: "Mutter von Mia (4)",
-    text: "Mia hatte panische Angst, wenn auch nur ein Tropfen Wasser in ihr Gesicht kam. Nach nur sechs Wochen bei SWIM1 springt sie lachend vom Beckenrand. Die Trainer haben ein echtes Wunder vollbracht.",
-    course: "Kinderschwimmen",
-  },
-  {
-    name: "Julian M.",
-    location: "Vater von Leo (1)",
-    text: "Das 32 Grad warme Wasser ist ein Traum. Unser Sohn liebt die ruhige Atmosphäre und wir als Eltern fühlen uns in jeder Sekunde sicher aufgehoben. Ein Highlight unserer Woche.",
-    course: "Wassergewöhnung",
-  },
-  {
-    name: "Michael K.",
-    location: "Anfängerkurs",
-    text: "Ich habe mich mit 45 Jahren endlich getraut, richtig schwimmen zu lernen. Die Geduld und Diskretion des Trainers haben mir vom ersten Tag an die Scham genommen.",
-    course: "Erwachsenenschwimmen",
-  },
-];
-
-const Testimonials = () => {
+/** Sterne-Reihe mit anteilig gefülltem letzten Stern, z. B. 4,6 von 5. */
+const Sterne = ({ note }: { note: string }) => {
+  const wert = Math.max(0, Math.min(5, parseFloat(note.replace(",", "."))));
+  const reihe = (farbe: string) => (
+    <div className="flex gap-1">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <Star key={i} className={`w-6 h-6 shrink-0 fill-current ${farbe}`} />
+      ))}
+    </div>
+  );
   return (
-    <section className="py-16 md:py-24 bg-secondary/30">
-      <div className="container px-4">
+    <div className="relative inline-block" role="img" aria-label={`${note} von 5 Sternen`}>
+      {reihe("text-white/20")}
+      <div className="absolute inset-0 overflow-hidden" style={{ width: `${(wert / 5) * 100}%` }}>
+        {reihe("text-[#F59E0B]")}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Bewertungsblock mit echten Google-Bewertungen.
+ *
+ * Mit `standortSlug` zeigt er Note, Anzahl und Google-Link dieses Standorts,
+ * ohne Angabe den Schnitt aller Standorte. Die Daten stehen in `src/data/testimonialData.ts`.
+ */
+const GoogleBewertungen = ({ standortSlug }: { standortSlug?: string }) => {
+  const standort = standortSlug ? standortVonSlug(standortSlug) : undefined;
+  const eigene = standortSlug ? googleNoten[standortSlug] : undefined;
+  const marke = markenLabel("wellenflitzer");
+  const note = eigene?.note ?? googleGesamt.note;
+  const anzahl = eigene?.anzahl ?? googleGesamt.anzahl;
+  const wo = eigene && standort ? `${marke} ${standort.name}` : `die ${marke}-Standorte in Berlin`;
+
+  return (
+    <section className="pb-16 pt-4 md:pb-32 md:pt-8 bg-[#0C2D48]">
+      <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="text-center mb-12"
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="text-center mb-10 md:mb-16"
         >
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
-            Das sagen Eltern
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-8">
+            {eigene ? "Das sagen Eltern & Schwimmer bei Google" : "So bewerten Eltern & Schwimmer unsere Standorte"}
           </h2>
-          <p className="text-muted-foreground max-w-md mx-auto">
-            Erfahrungen aus unseren anderen Standorten
-          </p>
+
+          <div className="inline-flex flex-col sm:flex-row items-center gap-4 sm:gap-6 rounded-[2rem] bg-white/[0.07] border border-white/10 px-6 py-5 md:px-8">
+            <span className="text-5xl font-bold tracking-tight text-white leading-none">{note}</span>
+            <div className="flex flex-col items-center sm:items-start gap-1.5">
+              <Sterne note={note} />
+              <p className="text-white/80 text-sm font-medium text-center sm:text-left">
+                {anzahl} Google-Bewertungen für {wo}
+              </p>
+              <p className="text-white/50 text-xs">Stand {GOOGLE_STAND}</p>
+            </div>
+          </div>
+
+          {eigene && (
+            <div className="mt-5">
+              <a
+                href={eigene.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white underline underline-offset-4 decoration-2 decoration-[#C6FF00] hover:decoration-white transition-colors"
+              >
+                Alle Bewertungen bei Google lesen <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          )}
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {testimonials.map((testimonial, index) => (
-            <motion.div
-              key={testimonial.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
-              className="bg-white p-6 md:p-10 rounded-[2rem] shadow-lg shadow-slate-300/50 border-2 border-slate-200 relative"
-            >
-              <Quote className="absolute top-4 right-4 w-8 h-8 text-primary/10" />
-              
-              <div className="flex gap-0.5 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className="w-4 h-4 fill-accent text-accent"
-                  />
-                ))}
-              </div>
-
-              <p className="text-slate-700 mb-4 leading-relaxed">
-                „{testimonial.text}"
-              </p>
-
-              <div className="border-t border-slate-200 pt-4">
-                <p className="font-semibold text-slate-900">
-                  {testimonial.name}
-                </p>
-                <p className="text-sm text-slate-500">
-                  {testimonial.location} · {testimonial.course}
-                </p>
-              </div>
-            </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {googleBewertungen.map((b, i) => (
+            <TestimonialCard
+              key={b.name}
+              text={b.text}
+              name={b.name}
+              location="Google-Bewertung"
+              stars={b.sterne}
+              index={i}
+              variant="dark"
+            />
           ))}
         </div>
+
+        <p className="text-center text-white/50 text-xs mt-8 max-w-2xl mx-auto leading-relaxed">
+          Ausgewählte Google-Bewertungen zu {marke} Berlin, über alle Standorte hinweg. „…“ kennzeichnet eine gekürzte
+          Bewertung.
+        </p>
       </div>
     </section>
   );
 };
 
-export default Testimonials;
+export default GoogleBewertungen;

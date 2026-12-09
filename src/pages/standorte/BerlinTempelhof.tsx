@@ -30,29 +30,7 @@ const config: LocationConfig = {
     { icon: Clock, title: "Öffnungszeiten", text: "Mo–Fr 07:00–21:00 · Sa 08:00–18:00" },
     { icon: Car, title: "Kostenlose Parkplätze", text: "Kostenlose Parkplätze am Tempelhofer Hafen" },
   ],
-  testimonials: [
-    {
-      name: "Anna K.",
-      location: "Tempelhof",
-      text: "Wir freuen uns riesig, dass SWIM1 nach Tempelhof kommt! Endlich eine professionelle Schwimmschule mit warmem Wasser direkt vor der Haustür.",
-      course: "Kinderschwimmen",
-      stars: 5,
-    },
-    {
-      name: "Markus R.",
-      location: "Neukölln",
-      text: "Meine Kinder lieben Wasser und wir haben lange nach einem guten Kursangebot in Berlin-Süd gesucht. SWIM1 klingt perfekt!",
-      course: "Wassergewöhnung",
-      stars: 5,
-    },
-    {
-      name: "Sandra M.",
-      location: "Mariendorf",
-      text: "Toll, dass es bald auch Aquafitness im Tempelhofer Hafen gibt. Ich bin schon auf der Warteliste – kann es kaum erwarten!",
-      course: "Aquafitness",
-      stars: 5,
-    },
-  ],
+  testimonials: [],
   faqs: [
     {
       q: "Wann genau eröffnet der Standort Berlin-Tempelhof?",

@@ -22,7 +22,7 @@ import erwachseneImg from "@/assets/courses/erwachsene.jpg";
 import aquafitnessImg from "@/assets/courses/aquafitness.png";
 import aquarehaImg from "@/assets/courses/aquareha.jpg";
 
-import TestimonialCard from "@/components/TestimonialCard";
+import GoogleBewertungen from "@/components/Testimonials";
 import GlobalHeader from "@/components/home/GlobalHeader";
 import HomeFooter from "@/components/home/HomeFooter";
 import HeroVideoBackground from "@/components/HeroVideoBackground";
@@ -117,24 +117,6 @@ const philosophy = [
     Icon: Heart,
     title: "Von Krankenkassen anerkannt",
     text: "Unsere Reha-Kurse sind von den Krankenkassen anerkannt. Das gibt dir zusätzliche Sicherheit und Vertrauen.",
-  },
-];
-
-const testimonials = [
-  {
-    text: "Mia hatte panische Angst, wenn auch nur ein Tropfen Wasser in ihr Gesicht kam. Nach nur sechs Wochen bei SWIM1 springt sie lachend vom Beckenrand. Die Trainer haben ein echtes Wunder vollbracht.",
-    name: "Sarah T.",
-    location: "Mutter von Mia (4)",
-  },
-  {
-    text: "Das 32 Grad warme Wasser ist ein Traum. Unser Sohn liebt die ruhige Atmosphäre und wir als Eltern fühlen uns in jeder Sekunde sicher aufgehoben. Ein Highlight unserer Woche.",
-    name: "Julian M.",
-    location: "Vater von Leo (1)",
-  },
-  {
-    text: "Ich habe mich mit 45 Jahren endlich getraut, richtig schwimmen zu lernen. Die Geduld und Diskretion des Trainers haben mir vom ersten Tag an die Scham genommen.",
-    name: "Michael K.",
-    location: "Anfängerkurs",
   },
 ];
 
@@ -333,35 +315,7 @@ const Index = () => {
       </div>
 
       {/* ─── TESTIMONIALS ─── */}
-      <section className="pb-16 pt-4 md:pb-32 md:pt-8 bg-[#0C2D48]">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-center mb-12 md:mb-20"
-          >
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
-              Das sagen andere Eltern & Schwimmer
-            </h2>
-            <p className="text-white/70 font-medium">Über 4,9 Sterne von glücklichen Eltern & Schwimmern</p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t, i) => (
-              <TestimonialCard
-                key={t.name}
-                text={t.text}
-                name={t.name}
-                location={t.location}
-                index={i}
-                variant="dark"
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <GoogleBewertungen />
 
       {/* ─── STANDORTE ─── */}
       <section id="standorte" className="py-16 md:py-32 bg-white scroll-mt-20">

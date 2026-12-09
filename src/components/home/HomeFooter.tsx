@@ -1,13 +1,21 @@
 import { Waves } from "lucide-react";
 import { Link } from "react-router-dom";
-import { standorte } from "@/data/standorteData";
+import { standorte, markenLabel } from "@/data/standorteData";
+
+/** Service-Angebote der WellenFlitzer-Standorte. Sie laufen über deren Website und das Buchungsportal. */
+const serviceLinks = [
+  { label: "Kunden-Login", href: "https://buchen.wellenflitzer.com/account/login/" },
+  { label: "Gutscheine", href: "https://www.wellenflitzer.com/gutscheine/" },
+  { label: "Rückrufservice", href: "https://www.wellenflitzer.com/rueckrufservice/" },
+  { label: "Schwimmguide", href: "https://www.wellenflitzer.com/schwimmguide/" },
+];
 
 const scrollTop = () => window.scrollTo({ top: 0 });
 
 const HomeFooter = () => (
   <footer className="bg-slate-900 py-20">
     <div className="max-w-7xl mx-auto px-6">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-8 md:gap-10">
         <div className="col-span-2 md:col-span-1">
           <Link to="/" onClick={scrollTop} className="flex items-center gap-2 mb-3 hover:opacity-80 transition-opacity">
             <Waves className="w-5 h-5 text-white" />
@@ -50,6 +58,26 @@ const HomeFooter = () => (
               Alle Standorte
             </Link>
           </nav>
+        </div>
+
+        <div>
+          <h4 className="text-white font-bold uppercase tracking-wider text-sm mb-6">Service</h4>
+          <nav className="flex flex-col gap-2 text-sm text-slate-400">
+            {serviceLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white transition-colors"
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+          <p className="text-xs text-slate-500 mt-4 leading-relaxed">
+            Für alle {markenLabel("wellenflitzer")}-Standorte.
+          </p>
         </div>
 
         <div>

@@ -48,12 +48,16 @@ export type KursKey =
   | "babyschwimmen"
   | "eltern-kind-kurse"
   | "seepferdchen"
+  | "seepferdchen-privat"
   | "bronze"
   | "silber"
   | "gold"
+  | "jugendkurs"
   | "ferienintensivkurse"
   | "anfaengerschwimmen"
   | "technik"
+  | "woman-only"
+  | "intensivkurs-erwachsene"
   | "aquafitness"
   | "aquareha";
 
@@ -61,8 +65,16 @@ export type KursBereich = "wassergewoehnung" | "kinderschwimmen" | "erwachsene" 
 
 export const kurseJeBereich: Record<KursBereich, KursKey[]> = {
   wassergewoehnung: ["babyschwimmen", "eltern-kind-kurse"],
-  kinderschwimmen: ["seepferdchen", "bronze", "silber", "gold", "ferienintensivkurse"],
-  erwachsene: ["anfaengerschwimmen", "technik"],
+  kinderschwimmen: [
+    "seepferdchen",
+    "seepferdchen-privat",
+    "bronze",
+    "silber",
+    "gold",
+    "jugendkurs",
+    "ferienintensivkurse",
+  ],
+  erwachsene: ["anfaengerschwimmen", "technik", "woman-only", "intensivkurs-erwachsene"],
   fitness: ["aquafitness"],
   reha: ["aquareha"],
 };
@@ -72,12 +84,17 @@ export const kutegoKategorie: Record<KursKey, number | null> = {
   babyschwimmen: 21288,
   "eltern-kind-kurse": 21289,
   seepferdchen: 20994,
+  "seepferdchen-privat": 21290,
   bronze: 21291,
   silber: 21292,
   gold: 21582,
+  jugendkurs: 27159,
   ferienintensivkurse: 21967,
   anfaengerschwimmen: 21207,
   technik: 22637,
+  "woman-only": 24170,
+  // Intensivkurse für Erwachsene stehen im Buchungsportal in derselben Kategorie wie die Ferienintensivkurse.
+  "intensivkurs-erwachsene": 21967,
   aquafitness: 21499,
   aquareha: null,
 };
@@ -153,12 +170,15 @@ export const alleStandorte: Standort[] = [
       "babyschwimmen",
       "eltern-kind-kurse",
       "seepferdchen",
+      "seepferdchen-privat",
       "bronze",
       "silber",
       "gold",
+      "jugendkurs",
       "ferienintensivkurse",
       "anfaengerschwimmen",
       "technik",
+      "woman-only",
       "aquafitness",
     ],
   },
@@ -173,7 +193,17 @@ export const alleStandorte: Standort[] = [
     modus: "buchung",
     features: ["30 °C Wasser", "Becken 12 × 5 m", "Parkplätze"],
     kutegoStandortId: 8410,
-    kurse: ["babyschwimmen", "eltern-kind-kurse", "seepferdchen", "bronze", "silber", "anfaengerschwimmen", "technik"],
+    kurse: [
+      "babyschwimmen",
+      "eltern-kind-kurse",
+      "seepferdchen",
+      "seepferdchen-privat",
+      "bronze",
+      "silber",
+      "anfaengerschwimmen",
+      "technik",
+      "woman-only",
+    ],
   },
   {
     slug: "berlin-heiligensee",
@@ -186,7 +216,7 @@ export const alleStandorte: Standort[] = [
     modus: "buchung",
     features: ["28 °C Wasser", "Parkplätze vor Ort", "S25 Schulzendorf"],
     kutegoStandortId: 10776,
-    kurse: ["seepferdchen", "bronze", "silber", "anfaengerschwimmen"],
+    kurse: ["seepferdchen", "seepferdchen-privat", "bronze", "silber", "anfaengerschwimmen"],
   },
   {
     slug: "berlin-rahnsdorf",
@@ -199,7 +229,7 @@ export const alleStandorte: Standort[] = [
     modus: "buchung",
     features: ["29 °C Wasser", "Bus 161 vor der Tür", "Parkplätze"],
     kutegoStandortId: 8556,
-    kurse: ["eltern-kind-kurse", "seepferdchen", "bronze", "silber", "anfaengerschwimmen"],
+    kurse: ["eltern-kind-kurse", "seepferdchen", "seepferdchen-privat", "bronze", "silber", "anfaengerschwimmen"],
   },
   {
     slug: "berlin-karlshorst",
@@ -216,11 +246,14 @@ export const alleStandorte: Standort[] = [
       "babyschwimmen",
       "eltern-kind-kurse",
       "seepferdchen",
+      "seepferdchen-privat",
       "bronze",
       "silber",
       "ferienintensivkurse",
       "anfaengerschwimmen",
       "technik",
+      "woman-only",
+      "intensivkurs-erwachsene",
     ],
   },
 
@@ -276,9 +309,20 @@ export const standorte: Standort[] = alleStandorte.filter((s) => s.aktiv);
 
 export const standortVonSlug = (slug: string): Standort | undefined => alleStandorte.find((s) => s.slug === slug);
 
-/** Gibt es den Kurs an diesem Standort? Wartelisten-Standorte planen das volle Programm. */
+/**
+ * Kurse, die es nur an Standorten mit Direktbuchung gibt.
+ * Für Wartelisten-Standorte sind sie nicht angekündigt.
+ */
+export const nurBuchbareKurse: KursKey[] = [
+  "seepferdchen-privat",
+  "jugendkurs",
+  "woman-only",
+  "intensivkurs-erwachsene",
+];
+
+/** Gibt es den Kurs an diesem Standort? Wartelisten-Standorte planen das Grundprogramm. */
 export const bietetKurs = (s: Standort, kurs: KursKey): boolean =>
-  s.modus === "warteliste" ? true : (s.kurse ?? []).includes(kurs);
+  s.modus === "warteliste" ? !nurBuchbareKurse.includes(kurs) : (s.kurse ?? []).includes(kurs);
 
 /** Sichtbare Standorte, an denen es den Kurs gibt. */
 export const standorteMitKurs = (kurs: KursKey): Standort[] => standorte.filter((s) => bietetKurs(s, kurs));

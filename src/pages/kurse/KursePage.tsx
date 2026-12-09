@@ -7,7 +7,7 @@ import { useSwipeNavigation } from "@/hooks/useSwipeNavigation";
 import { ArrowDown, ChevronDown, Star, Check } from "lucide-react";
 import { HeroWave } from "@/components/HeroWave";
 
-import TestimonialCard from "@/components/TestimonialCard";
+import GoogleBewertungen from "@/components/Testimonials";
 import { useIsMobile } from "@/hooks/use-mobile";
 import GlobalHeader from "@/components/home/GlobalHeader";
 import HomeFooter from "@/components/home/HomeFooter";
@@ -16,7 +16,6 @@ import StandortDropdown from "@/components/StandortDropdown";
 import type { CourseTab } from "@/types/course";
 import { heroContent, coursesByTab, courseSectionTitle, gridClass, trustStats } from "@/data/courseData";
 import { uspsByTab } from "@/data/uspData";
-import { testimonialsByTab } from "@/data/testimonialData";
 import { faqsByTab } from "@/data/faqData";
 import { standorteMitBereich, kursKeyVonName } from "@/data/standorteData";
 import { StandortSlider, WellenflitzerHinweis } from "@/components/standorte/StandortKarten";
@@ -67,7 +66,6 @@ const KursePage = ({ tab }: { tab: CourseTab }) => {
   );
 
   const usps = uspsByTab[tab];
-  const tests = testimonialsByTab[tab];
   const faqs = faqsByTab[tab];
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
@@ -390,32 +388,7 @@ const KursePage = ({ tab }: { tab: CourseTab }) => {
       </div>
 
       {/* TESTIMONIALS */}
-      <section className="pb-16 pt-4 md:pb-32 md:pt-8 bg-[#0C2D48]">
-        <div className="max-w-6xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="text-center mb-12 md:mb-20"
-          >
-            <h2 className="text-4xl font-bold tracking-tight text-white mb-4">Das sagen andere Eltern & Schwimmer</h2>
-            <p className="text-white/70 font-medium">Über 4,9 Sterne von glücklichen Eltern & Schwimmern</p>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {tests.items.map((t, i) => (
-              <TestimonialCard
-                key={t.name}
-                text={t.text}
-                name={t.name}
-                location={t.location}
-                index={i}
-                variant="dark"
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+      <GoogleBewertungen />
 
       {/* FAQ */}
       <section className="py-16 md:py-32 bg-white">
