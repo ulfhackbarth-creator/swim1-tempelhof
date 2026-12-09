@@ -40,9 +40,7 @@ const WaitlistForm = () => {
   const handleInterestChange = (id: string, checked: boolean) => {
     setFormData((prev) => ({
       ...prev,
-      interests: checked
-        ? [...prev.interests, id]
-        : prev.interests.filter((i) => i !== id),
+      interests: checked ? [...prev.interests, id] : prev.interests.filter((i) => i !== id),
     }));
     setErrors((prev) => ({ ...prev, interests: "" }));
   };
@@ -54,7 +52,7 @@ const WaitlistForm = () => {
     const result = formSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
-      result.error.errors.forEach((error) => {
+      result.error.issues.forEach((error) => {
         const field = error.path[0] as string;
         fieldErrors[field] = error.message;
       });
@@ -63,24 +61,21 @@ const WaitlistForm = () => {
     }
 
     setIsLoading(true);
-    
+
     try {
-      const response = await fetch(
-        `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-waitlist`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "apikey": import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-          },
-          body: JSON.stringify({
-            name: result.data.name,
-            email: result.data.email,
-            plz: result.data.plz,
-            interests: result.data.interests,
-          }),
-        }
-      );
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-waitlist`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        },
+        body: JSON.stringify({
+          name: result.data.name,
+          email: result.data.email,
+          plz: result.data.plz,
+          interests: result.data.interests,
+        }),
+      });
 
       const data = await response.json();
 
@@ -123,9 +118,7 @@ const WaitlistForm = () => {
             <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-success/10 flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8 text-success" />
             </div>
-            <h3 className="text-2xl font-bold text-foreground mb-3">
-              Danke für dein Interesse!
-            </h3>
+            <h3 className="text-2xl font-bold text-foreground mb-3">Danke für dein Interesse!</h3>
             <p className="text-muted-foreground">
               Du bist jetzt auf der Warteliste. Wir melden uns mit Startinfo und Kursplätzen zuerst bei dir.
             </p>
@@ -146,11 +139,10 @@ const WaitlistForm = () => {
           className="max-w-md mx-auto"
         >
           <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
-              Sichere dir deinen Platz
-            </h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">Sichere dir deinen Platz</h2>
             <p className="text-muted-foreground">
-              Bereits über 120 Eltern stehen auf der Liste. Trag dich jetzt unverbindlich ein, bevor die Warteliste schließt.
+              Bereits über 120 Eltern stehen auf der Liste. Trag dich jetzt unverbindlich ein, bevor die Warteliste
+              schließt.
             </p>
 
             {/* Trust-Badge / Social Proof */}
@@ -186,9 +178,7 @@ const WaitlistForm = () => {
                 }}
                 className={errors.name ? "border-destructive" : ""}
               />
-              {errors.name && (
-                <p className="text-sm text-destructive">{errors.name}</p>
-              )}
+              {errors.name && <p className="text-sm text-destructive">{errors.name}</p>}
             </div>
 
             <div className="space-y-2">
@@ -204,9 +194,7 @@ const WaitlistForm = () => {
                 }}
                 className={errors.email ? "border-destructive" : ""}
               />
-              {errors.email && (
-                <p className="text-sm text-destructive">{errors.email}</p>
-              )}
+              {errors.email && <p className="text-sm text-destructive">{errors.email}</p>}
             </div>
 
             <div className="space-y-2">
@@ -221,9 +209,7 @@ const WaitlistForm = () => {
                 }}
                 className={errors.plz ? "border-destructive" : ""}
               />
-              {errors.plz && (
-                <p className="text-sm text-destructive">{errors.plz}</p>
-              )}
+              {errors.plz && <p className="text-sm text-destructive">{errors.plz}</p>}
             </div>
 
             <div className="space-y-3">
@@ -236,28 +222,16 @@ const WaitlistForm = () => {
                   >
                     <Checkbox
                       checked={formData.interests.includes(option.id)}
-                      onCheckedChange={(checked) =>
-                        handleInterestChange(option.id, checked as boolean)
-                      }
+                      onCheckedChange={(checked) => handleInterestChange(option.id, checked as boolean)}
                     />
-                    <span className="text-sm font-medium text-foreground">
-                      {option.label}
-                    </span>
+                    <span className="text-sm font-medium text-foreground">{option.label}</span>
                   </label>
                 ))}
               </div>
-              {errors.interests && (
-                <p className="text-sm text-destructive">{errors.interests}</p>
-              )}
+              {errors.interests && <p className="text-sm text-destructive">{errors.interests}</p>}
             </div>
 
-            <Button
-              type="submit"
-              variant="cta"
-              size="lg"
-              className="w-full"
-              disabled={isLoading}
-            >
+            <Button type="submit" variant="cta" size="lg" className="w-full" disabled={isLoading}>
               {isLoading ? "Wird eingetragen..." : "Jetzt eintragen für mehr Infos"}
             </Button>
 

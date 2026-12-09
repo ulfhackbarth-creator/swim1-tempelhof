@@ -216,7 +216,6 @@ export interface LocationConfig {
   /** Nicht mehr angezeigt: Die Seite zeigt nur noch echte Google-Bewertungen (src/data/testimonialData.ts). */
   testimonials?: { name: string; location: string; text: string; course: string; stars: number }[];
   /** Preisübersicht unter der Kursliste (nur Standorte mit Direktbuchung). */
-  preise?: { stand: string; zeilen: { label: string; preis: string }[]; hinweise: string[] };
   faqs: { q: string; a: string }[];
   waitlistCount: string;
   /** Eigene Kennzahlen für die blaue Leiste; ohne Angabe gelten die Standardwerte. */
@@ -420,7 +419,7 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
     const result = formSchema.safeParse(formData);
     if (!result.success) {
       const fieldErrors: Record<string, string> = {};
-      result.error.errors.forEach((err) => {
+      result.error.issues.forEach((err) => {
         fieldErrors[err.path[0] as string] = err.message;
       });
       setErrors(fieldErrors);
@@ -811,26 +810,6 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
               </p>
             </div>
           )}
-
-          {istBuchung && config.preise && (
-            <div className="mt-10 bg-white rounded-[2rem] border-2 border-slate-200 shadow-xl shadow-slate-200/40 p-6 md:p-8">
-              <h3 className="text-xl font-bold text-slate-900 mb-1">Preise</h3>
-              <p className="text-sm text-slate-500 mb-5">Stand {config.preise.stand}</p>
-              <dl className="divide-y divide-slate-100">
-                {config.preise.zeilen.map((z) => (
-                  <div key={z.label} className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="text-slate-700">{z.label}</dt>
-                    <dd className="font-bold text-slate-900 whitespace-nowrap">{z.preis}</dd>
-                  </div>
-                ))}
-              </dl>
-              {config.preise.hinweise.map((h) => (
-                <p key={h} className="text-sm text-slate-500 mt-3 leading-relaxed">
-                  {h}
-                </p>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
@@ -1016,29 +995,38 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
       )}
 
       {/* ═══════════ 6. FAQ ═══════════ */}
-      <section className={`${istBuchung ? "pt-8 pb-16 md:pt-12 md:pb-32" : "py-16 md:py-32"} bg-[#0C2D48]`}>
+      {/* Auf Buchungsseiten folgt der Abschnitt direkt auf die dunklen Bewertungen, deshalb dort hell. */}
+      <section className={`py-16 md:py-32 ${istBuchung ? "bg-white" : "bg-[#0C2D48]"}`}>
         <div className="max-w-3xl mx-auto px-6 md:px-8">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white text-center mb-12 md:mb-20">
+          <h2
+            className={`text-3xl md:text-5xl font-bold tracking-tight text-center mb-12 md:mb-20 ${istBuchung ? "text-slate-900" : "text-white"}`}
+          >
             Häufige Fragen
           </h2>
           {config.faqs.map((faq, i) => (
-            <div key={i} className="border-b border-white/10 py-6">
+            <div key={i} className={`border-b py-6 ${istBuchung ? "border-slate-200" : "border-white/10"}`}>
               <button
                 onClick={() => setOpenFaq(openFaq === i ? null : i)}
                 className="w-full flex items-center justify-between text-left"
               >
-                <span className="text-base md:text-lg font-semibold text-white pr-4">{faq.q}</span>
+                <span
+                  className={`text-base md:text-lg font-semibold pr-4 ${istBuchung ? "text-slate-900" : "text-white"}`}
+                >
+                  {faq.q}
+                </span>
                 <ChevronDown
-                  className={`w-5 h-5 text-white/40 shrink-0 transition-transform duration-200 ${openFaq === i ? "rotate-180" : ""}`}
+                  className={`w-5 h-5 shrink-0 transition-transform duration-200 ${istBuchung ? "text-slate-400" : "text-white/40"} ${openFaq === i ? "rotate-180" : ""}`}
                 />
               </button>
-              {openFaq === i && <p className="text-white/70 leading-relaxed pt-4">{faq.a}</p>}
+              {openFaq === i && (
+                <p className={`leading-relaxed pt-4 ${istBuchung ? "text-slate-600" : "text-white/70"}`}>{faq.a}</p>
+              )}
             </div>
           ))}
         </div>
       </section>
 
-      <SectionDivider fromColor="#0C2D48" />
+      <SectionDivider fromColor={istBuchung ? "#ffffff" : "#0C2D48"} />
 
       <HomeFooter />
       {istBuchung ? (

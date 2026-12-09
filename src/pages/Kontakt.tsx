@@ -4,7 +4,6 @@ import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail, MessageSquare, MapPin, HelpCircle, Send } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import GlobalHeader from "@/components/home/GlobalHeader";
 import HomeFooter from "@/components/home/HomeFooter";
@@ -23,7 +22,7 @@ const contactSchema = z.object({
   email: z.string().trim().email("Bitte gib eine gültige E-Mail-Adresse ein").max(255),
   subject: z.string().min(1, "Bitte wähle ein Thema aus"),
   message: z.string().trim().min(1, "Bitte gib eine Nachricht ein").max(5000),
-  privacy: z.literal(true, { errorMap: () => ({ message: "Bitte stimme der Datenschutzerklärung zu" }) }),
+  privacy: z.literal(true, { error: "Bitte stimme der Datenschutzerklärung zu" }),
 });
 
 type ContactFormValues = z.infer<typeof contactSchema>;
@@ -55,15 +54,31 @@ const Kontakt = () => {
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
     try {
-      const { error } = await supabase.from("contact_messages").insert({
-        first_name: data.first_name,
-        last_name: data.last_name || null,
-        email: data.email,
-        subject: data.subject,
-        message: data.message,
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/submit-contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        },
+        body: JSON.stringify({
+          first_name: data.first_name,
+          last_name: data.last_name || null,
+          email: data.email,
+          subject: data.subject,
+          message: data.message,
+        }),
       });
 
-      if (error) throw error;
+      if (response.status === 429) {
+        toast({
+          title: "Zu viele Anfragen",
+          description: "Bitte versuche es später noch einmal oder schreibe uns eine E-Mail.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      if (!response.ok) throw new Error(`Kontaktformular: HTTP ${response.status}`);
 
       toast({
         title: "Nachricht gesendet ✓",
@@ -73,7 +88,8 @@ const Kontakt = () => {
     } catch {
       toast({
         title: "Fehler",
-        description: "Hoppla, da ist etwas schiefgelaufen. Bitte versuche es später noch einmal oder schreibe uns eine E-Mail.",
+        description:
+          "Hoppla, da ist etwas schiefgelaufen. Bitte versuche es später noch einmal oder schreibe uns eine E-Mail.",
         variant: "destructive",
       });
     } finally {
@@ -126,7 +142,8 @@ const Kontakt = () => {
               <div>
                 <h3 className="font-bold text-lg text-[#0C2D48] mb-1">Standorte</h3>
                 <p className="text-muted-foreground text-sm mb-3">
-                  Wenn du dich für einen bestimmten Kurs anmelden möchtest, wähle bitte direkt deinen passenden Standort aus.
+                  Wenn du dich für einen bestimmten Kurs anmelden möchtest, wähle bitte direkt deinen passenden Standort
+                  aus.
                 </p>
                 <Link to="/">
                   <Button
@@ -208,7 +225,9 @@ const Kontakt = () => {
                             </FormControl>
                             <SelectContent>
                               {subjectOptions.map((opt) => (
-                                <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+                                <SelectItem key={opt} value={opt}>
+                                  {opt}
+                                </SelectItem>
                               ))}
                             </SelectContent>
                           </Select>
@@ -241,8 +260,12 @@ const Kontakt = () => {
                           </FormControl>
                           <div className="leading-none">
                             <FormLabel className="text-sm text-muted-foreground font-normal">
-                              Ich stimme zu, dass meine Angaben zur Kontaktaufnahme gespeichert und verarbeitet werden. Weitere Informationen findest du in unserer{" "}
-                              <Link to="/datenschutz" className="underline text-[#0C2D48]">Datenschutzerklärung</Link>.
+                              Ich stimme zu, dass meine Angaben zur Kontaktaufnahme gespeichert und verarbeitet werden.
+                              Weitere Informationen findest du in unserer{" "}
+                              <Link to="/datenschutz" className="underline text-[#0C2D48]">
+                                Datenschutzerklärung
+                              </Link>
+                              .
                             </FormLabel>
                             <FormMessage />
                           </div>

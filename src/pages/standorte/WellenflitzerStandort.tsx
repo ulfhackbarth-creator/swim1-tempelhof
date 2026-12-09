@@ -10,11 +10,10 @@ import { googleNoten } from "@/data/testimonialData";
  * Standortseiten der WellenFlitzer-Standorte (Direktbuchung).
  *
  * Name, Adresse, Buchungs-IDs und Kursliste stehen in `src/data/standorteData.ts`.
- * Hier stehen die Angaben zu Becken, Anfahrt, Umkleiden, Kurszeiten und Preisen.
- * Quelle der Angaben: wellenflitzer.com/standorte und das Buchungsportal, Stand 09.12.2026.
- * Ändern sich dort Preise oder Kurszeiten, hier nachziehen (PREISE_STAND mit ändern).
+ * Hier stehen die Angaben zu Becken, Anfahrt, Umkleiden und Kurszeiten.
+ * Quelle der Angaben: wellenflitzer.com/standorte, Stand 09.12.2026.
+ * Preise zeigt die Seite nicht, sie stehen im Buchungsportal beim gewählten Termin.
  */
-const PREISE_STAND = "09.12.2026";
 
 interface StandortFakten {
   /** Kurzname für Überschriften, z. B. "Grunewald" */
@@ -40,8 +39,6 @@ interface StandortFakten {
   kursstart?: string;
   /** Antwort auf die Frage nach Kinderwagen */
   kinderwagen?: string;
-  /** false: nur das Monatsabo, keine Wochen-Karten */
-  karten: boolean;
 }
 
 const fakten: Record<string, StandortFakten> = {
@@ -64,7 +61,6 @@ const fakten: Record<string, StandortFakten> = {
       "Nein. In Grunewald finden an Sonn- und Feiertagen keine Kurse statt. Die Termine fallen nicht ersatzlos aus – einen Nachholtermin buchst du über dein Kundenkonto.",
     kinderwagen:
       "Ja. Für Kinderwagen und Fahrräder gibt es gekennzeichnete Abstellplätze, bitte ein Schloss mitbringen. Im Treppenhaus bitte nichts abstellen.",
-    karten: true,
   },
   "berlin-weissensee": {
     ort: "Weißensee",
@@ -81,7 +77,6 @@ const fakten: Record<string, StandortFakten> = {
     umkleiden: "Es gibt getrennte Umkleiden für Männer und Frauen und Schließfächer für Wertsachen.",
     feiertage: "Ja. Die Kurse laufen auch an Sonn- und Feiertagen, außer an Weihnachten und Neujahr.",
     warten: "Bitte warte im Vorraum des Schwimmbads, bis dich eine Schwimmlehrkraft abholt.",
-    karten: false,
   },
   "berlin-heiligensee": {
     ort: "Heiligensee",
@@ -100,7 +95,6 @@ const fakten: Record<string, StandortFakten> = {
     kurszeiten: "Mittwochs 16 bis 19 Uhr.",
     warten:
       "Das Becken ist von außen einsehbar. Während des Kurses bleiben Eltern außerhalb des Schwimmbereichs, Sitzplätze gibt es im oberen Empfangsbereich.",
-    karten: true,
   },
   "berlin-rahnsdorf": {
     ort: "Rahnsdorf",
@@ -117,7 +111,6 @@ const fakten: Record<string, StandortFakten> = {
     umkleiden: "Die Umkleide hat abschließbare Spinde, den Schlüssel gibt es am Empfang.",
     feiertage: "Ja. Die Kurse laufen auch an Sonn- und Feiertagen.",
     warten: "Während des Kurses warten Eltern im oberen Empfangsbereich, dort gibt es Sitzplätze.",
-    karten: true,
   },
   "berlin-karlshorst": {
     ort: "Karlshorst",
@@ -142,7 +135,6 @@ const fakten: Record<string, StandortFakten> = {
       "Bei Baby- und Eltern-Kind-Kursen bist du mit im Wasser. Bei den Kinderkursen warten Eltern im Empfangsbereich, damit sich die Kinder konzentrieren können. Dort gibt es Sitzplätze.",
     kursstart:
       "Bitte komm 10 bis 15 Minuten vor Kursbeginn und betritt die Halle erst 5 Minuten vor dem Start. Jüngere Kinder darfst du beim Umziehen begleiten.",
-    karten: true,
   },
 };
 
@@ -176,33 +168,6 @@ const einstiegsalter: Partial<Record<KursKey, string>> = {
   silber: "Silber von 5 bis 12 Jahren",
   jugendkurs: "Jugendkurs von 12 bis 15 Jahren",
   anfaengerschwimmen: "Erwachsenenkurse ab 14 Jahren",
-};
-
-/** Preise je Standort. Quelle: wellenflitzer.com/standorte und Buchungsportal. */
-const bauePreise = (kurse: KursKey[], karten: boolean): NonNullable<LocationConfig["preise"]> => {
-  const hat = (k: KursKey) => kurse.includes(k);
-  const zeilen = [{ label: "Monatsabo (mindestens 3 Monate)", preis: "115 € im Monat" }];
-  if (karten) {
-    zeilen.push(
-      { label: "10 Wochen", preis: "269 €" },
-      { label: "12 Wochen", preis: "299 €" },
-      { label: "15 Wochen", preis: "369 €" },
-    );
-  }
-  if (hat("seepferdchen-privat")) zeilen.push({ label: "Seepferdchen privat", preis: "ab 309 € im Monat" });
-  if (hat("ferienintensivkurse") || hat("intensivkurs-erwachsene"))
-    zeilen.push({ label: "Intensivkurs (5 Einheiten in einer Woche)", preis: "ab 175 €" });
-  if (hat("aquafitness")) {
-    zeilen.push({ label: "Aquafitness, 5 Wochen", preis: "99 €" }, { label: "Aquafitness, 10 Wochen", preis: "190 €" });
-  }
-  return {
-    stand: PREISE_STAND,
-    zeilen,
-    hinweise: [
-      "Ein Termin pro Woche. Bei Abzeichen kommen 25 € Prüfgebühr hinzu, nur bei bestandener Prüfung.",
-      "Alle Preise inklusive Mehrwertsteuer. Verbindlich ist der Preis, den das Buchungsportal beim gewählten Termin zeigt.",
-    ],
-  };
 };
 
 const baueConfig = (slug: string): LocationConfig | null => {
@@ -251,7 +216,6 @@ const baueConfig = (slug: string): LocationConfig | null => {
     courseHeading: `Kurse in ${f.ort}`,
     courseSubline:
       "Diese Kurse kannst du hier direkt online buchen. Wähle deinen Kurs – du siehst sofort alle Termine.",
-    preise: bauePreise(kurse, f.karten),
     faqs: [
       {
         q: `Wie buche ich einen Kurs in ${f.ort}?`,
