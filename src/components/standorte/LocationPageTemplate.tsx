@@ -217,7 +217,8 @@ export interface LocationConfig {
   testimonials?: { name: string; location: string; text: string; course: string; stars: number }[];
   /** Preisübersicht unter der Kursliste (nur Standorte mit Direktbuchung). */
   faqs: { q: string; a: string }[];
-  waitlistCount: string;
+  /** Hinweis auf die Warteliste, z. B. "60+"; ohne Angabe entfällt der Hinweis. */
+  waitlistCount?: string;
   /** Eigene Kennzahlen für die blaue Leiste; ohne Angabe gelten die Standardwerte. */
   trustStats?: { value: string; label: string }[];
   /** Kurzer Hinweis in der mobilen Leiste am unteren Rand, z. B. "Eröffnung 2027". */
@@ -866,7 +867,9 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
                   </h2>
                   <p className="text-slate-500">
                     {config.waitlistIntro ||
-                      `Bereits über ${config.waitlistCount} Kursteilnehmer stehen auf der Liste. Trag dich jetzt unverbindlich ein, bevor die Warteliste schließt.`}
+                      (config.waitlistCount
+                        ? `Bereits über ${config.waitlistCount} Kursteilnehmer stehen auf der Liste. Trag dich jetzt unverbindlich ein, bevor die Warteliste schließt.`
+                        : "Trag dich jetzt unverbindlich ein und erfahre als Erstes, wann es losgeht.")}
                   </p>
 
                   <div className="flex items-center justify-center gap-3 mt-5">
@@ -884,9 +887,11 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
                         J
                       </div>
                     </div>
-                    <span className="text-sm font-semibold text-[#0C2D48]">
-                      {config.waitlistCount} Kursteilnehmer warten bereits
-                    </span>
+                    {config.waitlistCount && (
+                      <span className="text-sm font-semibold text-[#0C2D48]">
+                        {config.waitlistCount} Kursteilnehmer warten bereits
+                      </span>
+                    )}
                   </div>
                 </div>
 
