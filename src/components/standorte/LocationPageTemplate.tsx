@@ -635,9 +635,14 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
-            className="mt-10 md:mt-14 max-w-4xl mx-auto"
+            className="mt-10 md:mt-14"
           >
-            {config.mapIframeSrc && <GoogleMapConsent iframeSrc={config.mapIframeSrc} />}
+            {config.mapIframeSrc && (
+              <GoogleMapConsent
+                iframeSrc={config.mapIframeSrc}
+                address={`${config.address.streetAddress}, ${config.address.postalCode} ${config.address.addressLocality}`}
+              />
+            )}
           </motion.div>
 
           {/* Geo-Targeting Text */}

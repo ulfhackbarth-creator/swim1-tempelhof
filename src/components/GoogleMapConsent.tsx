@@ -1,46 +1,91 @@
-import { useState } from "react";
-import { MapPin } from "lucide-react";
+import { useId, useState } from "react";
+import { ChevronDown, ExternalLink, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface GoogleMapConsentProps {
   iframeSrc: string;
+  /** Adresse für den Link „Route planen“. Ohne Adresse entfällt der Link. */
+  address?: string;
   className?: string;
 }
 
-const GoogleMapConsent = ({ iframeSrc, className = "" }: GoogleMapConsentProps) => {
-  const [hasConsent, setHasConsent] = useState(false);
+/**
+ * Karte zum Aufklappen. Zugeklappt ist nur eine schmale Leiste zu sehen.
+ * Erst der Klick auf „Karte anzeigen“ lädt Google Maps: Der Klick ist die Einwilligung,
+ * der Hinweis dazu steht in der Leiste. Einmal geladen bleibt die Karte beim Zuklappen erhalten.
+ */
+const GoogleMapConsent = ({ iframeSrc, address, className = "" }: GoogleMapConsentProps) => {
+  const [geladen, setGeladen] = useState(false);
+  const [offen, setOffen] = useState(false);
+  const kartenId = useId();
 
-  if (hasConsent) {
-    return (
-      <iframe
-        src={iframeSrc}
-        className={`w-full h-[400px] rounded-xl border-0 ${className}`}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        allowFullScreen
-        title="Google Maps Standortkarte"
-      />
-    );
-  }
+  const umschalten = () => {
+    setGeladen(true);
+    setOffen((vorher) => !vorher);
+  };
 
   return (
-    <div className={`w-full h-[400px] rounded-xl bg-muted flex flex-col items-center justify-center p-6 text-center ${className}`}>
-      <MapPin className="w-10 h-10 text-primary mb-4" />
-      <p className="text-primary text-sm md:text-base max-w-md mb-5">
-        Um die Karte zu sehen, musst du die Einbindung von Google Maps aktivieren. Dabei werden Daten an Google übertragen.
-      </p>
-      <button
-        onClick={() => setHasConsent(true)}
-        className="bg-accent text-accent-foreground font-bold py-3 px-8 rounded-lg hover:brightness-95 active:scale-[0.97] transition-all"
+    <div className={`w-full overflow-hidden rounded-2xl border border-slate-200 bg-secondary ${className}`}>
+      <div className="flex flex-col gap-4 p-4 sm:px-5 md:flex-row md:items-center md:justify-between md:gap-6">
+        <div className="flex min-w-0 items-center gap-4">
+          <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-white">
+            <MapPin className="h-5 w-5 text-primary" strokeWidth={1.5} />
+          </div>
+          <div className="min-w-0">
+            <p className="font-bold leading-tight text-slate-900">Karte &amp; Anfahrt</p>
+            <p className="mt-1 text-xs leading-snug text-slate-500">
+              Karte von Google Maps: Beim Anzeigen werden Daten an Google übertragen.{" "}
+              <Link to="/datenschutz" className="whitespace-nowrap underline underline-offset-2 hover:text-slate-700">
+                Datenschutz
+              </Link>
+            </p>
+          </div>
+        </div>
+
+        <div className="flex flex-shrink-0 items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onClick={umschalten}
+            aria-expanded={offen}
+            aria-controls={kartenId}
+            className="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#0C2D48] bg-white px-5 py-2.5 text-sm font-semibold text-[#0C2D48] transition-colors hover:bg-[#0C2D48] hover:text-white active:scale-[0.98] sm:flex-none"
+          >
+            {offen ? "Karte ausblenden" : "Karte anzeigen"}
+            <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${offen ? "rotate-180" : ""}`} />
+          </button>
+          {address && (
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold text-[#0C2D48] underline-offset-4 hover:underline sm:flex-none"
+            >
+              Route planen
+              <ExternalLink className="h-4 w-4" />
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div
+        id={kartenId}
+        className={`grid transition-[grid-template-rows,visibility] duration-300 ease-out ${
+          offen ? "visible grid-rows-[1fr]" : "invisible grid-rows-[0fr]"
+        }`}
       >
-        Karte laden
-      </button>
-      <Link
-        to="/datenschutz"
-        className="text-muted-foreground text-xs mt-3 hover:underline"
-      >
-        Mehr Infos in unserer Datenschutzerklärung.
-      </Link>
+        <div className="overflow-hidden">
+          {geladen && (
+            <iframe
+              src={iframeSrc}
+              className="block h-[320px] w-full border-0 md:h-[400px]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              title="Google Maps Standortkarte"
+            />
+          )}
+        </div>
+      </div>
     </div>
   );
 };
