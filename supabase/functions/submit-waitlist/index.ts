@@ -92,8 +92,8 @@ function validateInput(data: unknown): { valid: boolean; error?: string; data?: 
     }
   }
 
-  // Validate city (optional, defaults to "tempelhof")
-  const validCities = ["berlin-tempelhof", "tempelhof", "schwerin", "wildau", "bremen"];
+  // Validate city (optional, defaults to "berlin-tempelhof")
+  const validCities = ["berlin-tempelhof", "tempelhof", "koeln-vingst", "schwerin", "wildau", "bremen", "erlangen"];
   const cityValue = typeof city === "string" && validCities.includes(city) ? city : "berlin-tempelhof";
 
   return {
