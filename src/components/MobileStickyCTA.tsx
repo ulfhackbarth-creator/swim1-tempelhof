@@ -10,7 +10,7 @@ interface MobileStickyCTAProps {
 }
 
 export function MobileStickyCTA({
-  label = "Eröffnung 2026",
+  label = "Warteliste offen",
   buttonText = "Zur Warteliste",
   targetId = "warteliste",
 }: MobileStickyCTAProps = {}) {

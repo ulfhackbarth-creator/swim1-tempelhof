@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Building2, Thermometer } from "lucide-react";
+import { ShieldCheck, Waves, Thermometer } from "lucide-react";
 import GlobalHeader from "@/components/home/GlobalHeader";
 import HomeFooter from "@/components/home/HomeFooter";
 import { standorte, markenLabel } from "@/data/standorteData";
@@ -10,11 +10,13 @@ import { StandortKarte, WellenflitzerHinweis } from "@/components/standorte/Stan
 const swim1Standorte = standorte.filter((s) => s.marke === "swim1");
 const wellenflitzerStandorte = standorte.filter((s) => s.marke === "wellenflitzer");
 const namen = standorte.map((s) => s.name).join(", ");
+const buchbar = standorte.filter((s) => s.modus === "buchung").length;
+const neu = swim1Standorte.map((s) => s.name).join(" und ");
 
 const stats = [
-  { value: "32 °C", label: "WASSERTEMPERATUR" },
-  { value: "5:1", label: "BETREUUNGSVERHÄLTNIS" },
-  { value: "100 %", label: "EIGENE BECKEN" },
+  { value: "28–32 °C", label: "WASSER JE STANDORT" },
+  { value: "Max. 6", label: "KINDER JE GRUPPE" },
+  { value: `${buchbar}`, label: "STANDORTE JETZT BUCHBAR" },
   { value: `${googleGesamt.note} ★`, label: `GOOGLE · ${googleGesamt.anzahl} BEWERTUNGEN` },
 ];
 
@@ -25,14 +27,14 @@ const features = [
     text: "Unsere Trainer sind zertifiziert und pädagogisch geschult. Kleine Gruppen bedeuten echte Aufmerksamkeit für jedes Kind.",
   },
   {
-    Icon: Building2,
-    title: "Eigene Becken",
-    text: "Kein öffentlicher Badebetrieb. Unsere eigenen Becken bieten eine ruhige, geschützte Atmosphäre – damit du dich voll auf das Lernen konzentrieren kannst.",
+    Icon: Waves,
+    title: "Ruhiger Rahmen",
+    text: "Kleine Becken, kleine Gruppen, ruhige Atmosphäre – damit du dich voll auf das Lernen konzentrieren kannst.",
   },
   {
     Icon: Thermometer,
-    title: "32 °C warmes Wasser",
-    text: "Angenehm temperiertes Wasser für Babys, Kinder und Erwachsene. Wohlfühlen ist die Grundlage für erfolgreiches Schwimmenlernen.",
+    title: "Warmes Wasser",
+    text: "28 bis 32 °C, je nach Standort. Wohlfühlen ist die Grundlage für erfolgreiches Schwimmenlernen.",
   },
 ];
 
@@ -42,7 +44,7 @@ const Standorte = () => (
       <title>SWIM1 Standorte – Alle Schwimmschulen im Überblick</title>
       <meta
         name="description"
-        content={`Alle Standorte auf einen Blick: ${namen}. Kurse direkt online buchen oder für die Neueröffnung eintragen.`}
+        content={`Alle Standorte auf einen Blick: ${namen}. Kurse direkt online buchen oder für eine Neueröffnung eintragen.`}
       />
       <link rel="canonical" href="https://swim1.de/standorte" />
     </Helmet>
@@ -56,8 +58,8 @@ const Standorte = () => (
         </span>
         <h1 className="text-3xl md:text-5xl font-bold text-primary mb-4">Finde deinen Standort</h1>
         <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-          {standorte.length} Standorte in deiner Nähe. Buche deinen Kurs direkt online – oder trag dich für unsere
-          Neueröffnung im Tempelhofer Hafen ein.
+          {standorte.length} Standorte auf einen Blick. Buche deinen Kurs direkt online – oder trag dich für unsere
+          Neueröffnungen in {neu} ein.
         </p>
       </div>
     </section>
@@ -89,7 +91,13 @@ const Standorte = () => (
                 Trag dich unverbindlich in die Warteliste ein und erfahre als Erstes, wann es losgeht.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+            <div
+              className={
+                swim1Standorte.length === 2
+                  ? "grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6 max-w-[790px] mx-auto"
+                  : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6"
+              }
+            >
               {swim1Standorte.map((s, i) => (
                 <StandortKarte
                   key={s.slug}
@@ -145,7 +153,7 @@ const Standorte = () => (
       <div className="max-w-2xl mx-auto px-6 text-center">
         <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Noch keinen Standort in deiner Nähe?</h2>
         <p className="text-white/80 mb-8 max-w-xl mx-auto">
-          Wir wachsen weiter. Buche deinen Kurs an einem unserer Standorte oder trag dich für die Neueröffnung ein und
+          Wir wachsen weiter. Buche deinen Kurs an einem unserer Standorte oder trag dich für eine Neueröffnung ein und
           sei als Erstes dabei.
         </p>
         <a

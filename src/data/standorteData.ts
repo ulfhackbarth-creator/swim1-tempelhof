@@ -151,7 +151,19 @@ export const alleStandorte: Standort[] = [
     marke: "swim1",
     modus: "warteliste",
     hinweis: "Eröffnung 2027",
-    features: ["32 °C Wasser", "Parkplätze", "Alle Kurse"],
+    features: ["U6-Anbindung", "Parkplätze", "Alle Kurse"],
+  },
+  {
+    slug: "koeln-vingst",
+    name: "Köln-Vingst",
+    center: "Schwimmbad in Köln-Vingst",
+    address: "Burgstraße 74, 51103 Köln",
+    route: "/standorte/koeln-vingst",
+    aktiv: true,
+    marke: "swim1",
+    modus: "warteliste",
+    hinweis: "Start April 2027",
+    features: ["Stadtbahn 9", "Alle Kurse"],
   },
 
   /* ── WellenFlitzer: Direktbuchung ── */
@@ -267,7 +279,7 @@ export const alleStandorte: Standort[] = [
     aktiv: false,
     marke: "swim1",
     modus: "warteliste",
-    features: ["32 °C Wasser", "Zentrale Lage"],
+    features: ["Warmes Wasser", "Zentrale Lage"],
   },
   {
     slug: "wildau",
@@ -278,7 +290,7 @@ export const alleStandorte: Standort[] = [
     aktiv: false,
     marke: "swim1",
     modus: "warteliste",
-    features: ["32 °C Wasser", "Parkplätze"],
+    features: ["Warmes Wasser", "Parkplätze"],
   },
   {
     slug: "bremen",
@@ -289,7 +301,7 @@ export const alleStandorte: Standort[] = [
     aktiv: false,
     marke: "swim1",
     modus: "warteliste",
-    features: ["32 °C Wasser", "Parkplätze"],
+    features: ["Warmes Wasser", "Parkplätze"],
   },
   {
     slug: "erlangen",
@@ -300,7 +312,7 @@ export const alleStandorte: Standort[] = [
     aktiv: false,
     marke: "swim1",
     modus: "warteliste",
-    features: ["32 °C Wasser", "Parkplätze", "Alle Kurse"],
+    features: ["Warmes Wasser", "Parkplätze", "Alle Kurse"],
   },
 ];
 

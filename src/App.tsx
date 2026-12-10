@@ -11,6 +11,7 @@ import Erwachsene from "./pages/kurse/Erwachsene";
 import Aquafitness from "./pages/kurse/Aquafitness";
 import AquaReha from "./pages/kurse/AquaReha";
 import BerlinTempelhof from "./pages/standorte/BerlinTempelhof";
+import KoelnVingst from "./pages/standorte/KoelnVingst";
 import Schwerin from "./pages/standorte/Schwerin";
 import Wildau from "./pages/standorte/Wildau";
 import Bremen from "./pages/standorte/Bremen";
@@ -37,7 +38,7 @@ const App = () => (
       <Helmet>
         <meta
           name="description"
-          content="Premium Schwimmschule in Berlin. Vom Seepferdchen bis zur perfekten Kraultechnik. Kleine Gruppen, 32°C warmes Wasser."
+          content="Premium Schwimmschule in Berlin. Vom Seepferdchen bis zur perfekten Kraultechnik. Kleine Gruppen, warmes Wasser."
         />
       </Helmet>
       <BrowserRouter>
@@ -49,6 +50,7 @@ const App = () => (
           <Route path="/kurse/aquafitness" element={<Aquafitness />} />
           <Route path="/kurse/reha" element={<AquaReha />} />
           <Route path="/standorte/berlin-tempelhof" element={<BerlinTempelhof />} />
+          <Route path="/standorte/koeln-vingst" element={<KoelnVingst />} />
           <Route path="/standorte/schwerin" element={<Schwerin />} />
           <Route path="/standorte/wildau" element={<Wildau />} />
           <Route path="/standorte/bremen" element={<Bremen />} />

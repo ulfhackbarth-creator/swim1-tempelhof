@@ -120,7 +120,7 @@ const KursePage = ({ tab }: { tab: CourseTab }) => {
         <title>{categoryMeta[tab].name} in kleinen Gruppen | SWIM1 Schwimmschule</title>
         <meta
           name="description"
-          content={`Entdecke unsere Kurse für ${categoryMeta[tab].name}. Zertifizierte Trainer, sicheres Lernen und schnelle Fortschritte im 32°C warmen Wasser.`}
+          content={`Entdecke unsere Kurse für ${categoryMeta[tab].name}. Zertifizierte Trainer, sicheres Lernen und schnelle Fortschritte im warmen Wasser.`}
         />
         <link rel="canonical" href={`https://swim1.de${categoryMeta[tab].path}`} />
         <script type="application/ld+json">

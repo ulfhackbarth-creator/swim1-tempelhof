@@ -15,7 +15,7 @@ const LegalLayout = ({ title, children }: LegalLayoutProps) => {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       <Helmet>
-        <title>{title} | SWIM1</title>
+        <title>{title} | SWIM1 Schwimmschule</title>
         <link rel="canonical" href={`https://swim1.de${pathname}`} />
       </Helmet>
       <GlobalHeader />
@@ -26,7 +26,8 @@ const LegalLayout = ({ title, children }: LegalLayoutProps) => {
           <div className="h-1 w-16 bg-[#0C2D48] rounded-full mb-10" />
 
           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-12">
-            <div className="prose prose-slate max-w-none
+            <div
+              className="prose prose-slate max-w-none
               prose-headings:text-slate-900 prose-headings:tracking-tight prose-headings:font-bold
               prose-h3:text-xl prose-h3:mt-10 prose-h3:mb-4 prose-h3:border-b prose-h3:border-slate-100 prose-h3:pb-3
               prose-p:text-slate-600 prose-p:leading-relaxed
@@ -34,7 +35,8 @@ const LegalLayout = ({ title, children }: LegalLayoutProps) => {
               prose-strong:text-slate-800
               prose-a:text-[#0C2D48] prose-a:font-semibold hover:prose-a:text-[#0C2D48] prose-a:no-underline hover:prose-a:underline
               prose-ul:my-4 prose-ul:pl-0 prose-li:pl-0
-            ">
+            "
+            >
               {children}
             </div>
           </div>

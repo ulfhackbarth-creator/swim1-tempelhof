@@ -4,16 +4,14 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   ArrowDown,
-  Star,
+  CalendarCheck,
   Waves,
   Droplets,
   PersonStanding,
   Activity,
   HeartPulse,
   ShieldCheck,
-  Lock,
   Users,
-  Heart,
 } from "lucide-react";
 
 import babyImg from "@/assets/courses/baby-kleinkinder.jpg";
@@ -51,13 +49,13 @@ const heroMobileVideos = [
 const trustStats = [
   { value: "Max. 6 Kinder", label: "Kleine Gruppen" },
   { value: "Zertifiziert", label: "Einfühlsame Trainer" },
-  { value: "32°C", label: "Warmes Wohlfühlwasser" },
+  { value: "28–32 °C", label: "Warmes Wasser je Standort" },
 ];
 
 const categories = [
   {
     Icon: Droplets,
-    tag: "Ab 3 Monaten",
+    tag: "Ab 1,5 Monaten",
     title: "Baby und Kleinkinder",
     text: "Wasser gemeinsam erleben, Bindung stärken, erste motorische Fähigkeiten aufbauen.",
     path: "/kurse/wassergewoehnung",
@@ -89,7 +87,7 @@ const categories = [
   },
   {
     Icon: HeartPulse,
-    tag: "Auf Rezept",
+    tag: "In Planung",
     title: "Aqua Reha",
     text: "Zurück zu alter Stärke. Das Wasser gibt dir den Raum, den du dafür brauchst.",
     path: "/kurse/reha",
@@ -104,9 +102,9 @@ const philosophy = [
     text: "Unsere Trainer sind zertifiziert, pädagogisch geschult und wissen, wie man Sicherheit im Wasser wirklich vermittelt.",
   },
   {
-    Icon: Lock,
-    title: "Geschützter Rahmen",
-    text: "Kein öffentlicher Badebetrieb. Eigene Becken, ruhige Atmosphäre – damit du dich voll auf das Lernen konzentrieren kannst.",
+    Icon: Waves,
+    title: "Ruhiger Rahmen",
+    text: "Kleine Becken, kleine Gruppen, ruhige Atmosphäre – damit du dich voll auf das Lernen konzentrieren kannst.",
   },
   {
     Icon: Users,
@@ -114,9 +112,9 @@ const philosophy = [
     text: "Jeder Mensch lernt anders. Kleine Gruppen bedeuten echte Aufmerksamkeit – für jedes Kind, jeden Erwachsenen.",
   },
   {
-    Icon: Heart,
-    title: "Von Krankenkassen anerkannt",
-    text: "Unsere Reha-Kurse sind von den Krankenkassen anerkannt. Das gibt dir zusätzliche Sicherheit und Vertrauen.",
+    Icon: CalendarCheck,
+    title: "Einfach online buchen",
+    text: "Freie Plätze siehst du je Standort und Kurs sofort. Gebucht ist in wenigen Minuten.",
   },
 ];
 
@@ -135,7 +133,7 @@ const Index = () => {
         <title>SWIM1 Schwimmschule | Schwimmkurse für Kinder & Erwachsene</title>
         <meta
           name="description"
-          content="Premium Schwimmschule in Berlin. Vom Seepferdchen bis zur perfekten Kraultechnik. Kleine Gruppen, 32°C warmes Wasser."
+          content="Premium Schwimmschule in Berlin. Vom Seepferdchen bis zur perfekten Kraultechnik. Kleine Gruppen, warmes Wasser."
         />
         <link rel="canonical" href="https://swim1.de/" />
       </Helmet>
@@ -168,7 +166,7 @@ const Index = () => {
               Stolz fürs Leben.
             </h1>
             <p className="text-base md:text-lg text-white/85 max-w-2xl mx-auto">
-              Für Kinder & Erwachsene · Kleine Gruppen · 32 °C warmes Wasser
+              Für Kinder & Erwachsene · Kleine Gruppen · Warmes Wasser
             </p>
           </motion.div>
           <button
@@ -282,7 +280,7 @@ const Index = () => {
                 transition={{ duration: 0.5, delay: i * 0.1, ease: "easeOut" }}
                 className="flex flex-row items-start gap-6 text-left"
               >
-                <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-blue-50 text-[#1a6fb5] flex items-center justify-center">
+                <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-[#F2F6F8] text-[#0C2D48] flex items-center justify-center">
                   <item.Icon className="w-8 h-8" strokeWidth={1.5} />
                 </div>
                 <div>
@@ -328,7 +326,9 @@ const Index = () => {
             className="text-center mb-14 md:mb-20"
           >
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4">SWIM1 in deiner Nähe</h2>
-            <p className="text-slate-500 font-medium">{standorte.length} Standorte – immer in deiner Nähe</p>
+            <p className="text-slate-500 font-medium">
+              {standorte.length} Standorte – direkt online buchen oder auf die Warteliste setzen
+            </p>
             <WellenflitzerHinweis liste={standorte} className="mt-4" />
           </motion.div>
 

@@ -22,7 +22,7 @@ const HomeFooter = () => (
             <span className="font-bold text-white">SWIM1</span>
           </Link>
           <p className="text-sm text-slate-400 mb-2">Sicher schwimmen lernen.</p>
-          <p className="text-xs text-slate-500">© {new Date().getFullYear()} SWIM1</p>
+          <p className="text-xs text-slate-500">© {new Date().getFullYear()} SWIM1 Service GmbH</p>
         </div>
 
         <div>

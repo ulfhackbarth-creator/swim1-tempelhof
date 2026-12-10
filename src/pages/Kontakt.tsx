@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
@@ -99,6 +100,14 @@ const Kontakt = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <Helmet>
+        <title>Kontakt | SWIM1 Schwimmschule</title>
+        <meta
+          name="description"
+          content="Fragen zu Kursen, Standorten oder zur Warteliste? Schreib uns über das Kontaktformular oder per E-Mail."
+        />
+        <link rel="canonical" href="https://swim1.de/kontakt" />
+      </Helmet>
       <GlobalHeader />
 
       {/* Hero */}
@@ -145,7 +154,7 @@ const Kontakt = () => {
                   Wenn du dich für einen bestimmten Kurs anmelden möchtest, wähle bitte direkt deinen passenden Standort
                   aus.
                 </p>
-                <Link to="/">
+                <Link to="/standorte" onClick={() => window.scrollTo({ top: 0 })}>
                   <Button
                     variant="outline"
                     className="border-[#0C2D48] text-[#0C2D48] hover:bg-[#0C2D48] hover:text-white transition-all"

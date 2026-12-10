@@ -1,6 +1,8 @@
-import { MapPin, Train, Clock, Car } from "lucide-react";
+import { MapPin, Train, CalendarDays, Car } from "lucide-react";
 import LocationPageTemplate from "@/components/standorte/LocationPageTemplate";
 import type { LocationConfig } from "@/components/standorte/LocationPageTemplate";
+import { googleGesamt } from "@/data/testimonialData";
+import { markenLabel } from "@/data/standorteData";
 
 const config: LocationConfig = {
   slug: "berlin-tempelhof",
@@ -8,7 +10,7 @@ const config: LocationConfig = {
   displayName: "Berlin-Tempelhof",
   heroHeadline: "SWIM1 kommt nach Berlin-Tempelhof! Eröffnung 2027.",
   heroBadge: "Bald in deiner Nähe!",
-  heroSubline: "Kleine Gruppen · Zertifizierte Trainer · 32 °C warmes Wasser.",
+  heroSubline: "Kleine Gruppen · Warmes Wasser · Kurse für Kinder und Erwachsene",
   heroVideos: ["/videos/standort_desktop.mp4"],
   heroPoster: "/videos/standort_desktop_poster.jpg",
   address: {
@@ -17,20 +19,19 @@ const config: LocationConfig = {
     postalCode: "12099",
   },
   geoText:
-    "Wir bauen aktuell für dich! Ab 2027 findest du unseren neuen Standort im Tempelhofer Hafen – ideal erreichbar für Familien aus Tempelhof, Neukölln, Kreuzberg und Mariendorf. Direkte U6-Anbindung und kostenlose Parkplätze machen uns zu deiner zentralen Schwimmschule in Berlin. Werde Teil der SWIM1-Familie!",
+    "Wir planen für dich: Ab 2027 findest du unseren neuen Standort im Tempelhofer Hafen – gut erreichbar für Familien aus Tempelhof, Neukölln, Kreuzberg und Mariendorf, mit direkter U6-Anbindung und Parkplätzen am Center.",
   courseHeading: "Unser Kursangebot",
   courseSubline: "Wähle eine Kategorie und trag dich in die Warteliste ein.",
   courseAppendText: "Trag dich in die Warteliste ein, um als Erstes über den Kursstart informiert zu werden.",
   waitlistHeading: "Sei von Anfang an dabei – trag dich unverbindlich ein!",
   waitlistIntro:
-    "Die Plätze für unsere Neueröffnung 2027 sind limitiert. Sichere dir jetzt unverbindlich deinen Platz auf der Warteliste.",
+    "Trag dich unverbindlich ein. Wer auf der Warteliste steht, erfährt als Erstes, wann die Kurse starten.",
   locationInfo: [
     { icon: MapPin, title: "Adresse", text: "Tempelhofer Damm 227, 12099 Berlin" },
     { icon: Train, title: "ÖPNV", text: "Direkte Anbindung an die U6" },
-    { icon: Clock, title: "Öffnungszeiten", text: "Mo–Fr 07:00–21:00 · Sa 08:00–18:00" },
-    { icon: Car, title: "Kostenlose Parkplätze", text: "Kostenlose Parkplätze am Tempelhofer Hafen" },
+    { icon: CalendarDays, title: "Eröffnung", text: "Geplant für 2027" },
+    { icon: Car, title: "Parken", text: "Parkplätze am Tempelhofer Hafen" },
   ],
-  testimonials: [],
   faqs: [
     {
       q: "Wann genau eröffnet der Standort Berlin-Tempelhof?",
@@ -38,11 +39,7 @@ const config: LocationConfig = {
     },
     {
       q: "Was muss ich zum ersten Termin mitbringen?",
-      a: "Badekleidung, Handtuch, Badelatschen und für Kinder ggf. eine Schwimmwindel. Föhns und Umkleiden sind vorhanden.",
-    },
-    {
-      q: "Darf ich beim Kurs zuschauen?",
-      a: "Bei Kinderkursen gibt es einen Eltern-Wartebereich mit Blick auf das Becken. Bei Erwachsenenkursen ist das Bad ohne Zuschauer – für ein entspanntes Lernumfeld.",
+      a: "Badekleidung, Handtuch, Badelatschen und für Kinder ggf. eine Schwimmwindel.",
     },
     {
       q: "Ist die Eintragung verbindlich?",
@@ -50,19 +47,24 @@ const config: LocationConfig = {
     },
     {
       q: "Werden die Kosten von der Krankenkasse übernommen?",
-      a: "Für unsere zertifizierten Aqua Reha Kurse übernehmen alle gesetzlichen Krankenkassen die Kosten bei Vorlage eines ärztlichen Rezepts.",
+      a: "Aqua Reha ist für den Standort geplant. Ob und wie die Krankenkassen die Kosten übernehmen, teilen wir mit, sobald das Angebot feststeht.",
     },
     {
       q: "Wo genau befindet sich der Standort?",
       a: "Unser Standort befindet sich im Tempelhofer Hafen, Tempelhofer Damm 227, 12099 Berlin.",
     },
   ],
-  waitlistCount: "60+",
+  trustStats: [
+    { value: "2027", label: "Eröffnung geplant" },
+    { value: "U6", label: "Direkte Anbindung" },
+    { value: "Max. 6", label: "Kinder je Gruppe" },
+    { value: `${googleGesamt.note} ★`, label: `${markenLabel("wellenflitzer")} bei Google` },
+  ],
   stickyLabel: "Eröffnung 2027",
   plzExample: "12099",
   metaTitle: "Schwimmschule Berlin-Tempelhof | Kurse & Warteliste | SWIM1",
   metaDescription:
-    "Deine Premium Schwimmschule in Berlin-Tempelhof. Jetzt unverbindlich auf die Warteliste für Kinderschwimmen, Babyschwimmen und Erwachsenenkurse eintragen.",
+    "SWIM1 eröffnet 2027 im Tempelhofer Hafen in Berlin-Tempelhof. Jetzt unverbindlich auf die Warteliste für Babyschwimmen, Kinderschwimmen und Erwachsenenkurse eintragen.",
 };
 
 const BerlinTempelhof = () => <LocationPageTemplate config={config} />;

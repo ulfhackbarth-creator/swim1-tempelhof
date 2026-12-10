@@ -1,27 +1,23 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import GlobalHeader from "@/components/home/GlobalHeader";
 import HomeFooter from "@/components/home/HomeFooter";
 import SectionDivider from "@/components/SectionDivider";
-import StandortDropdown from "@/components/StandortDropdown";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const categories = [
   {
     title: "Allgemeine Fragen",
     items: [
       {
-        q: "Wie gewährleisten Sie die Sicherheit der Kinder im Wasser?",
-        a: "Die Sicherheit hat für uns höchste Priorität. Alle unsere Schwimmlehrer sind ausgebildet und erfahren im Umgang mit Kindern und Erwachsenen. Durch unsere kleinen Gruppen haben die Trainer jedes einzelne Mitglied immer im Blick. Zudem findet der Unterricht in unseren eigenen, geschützten Becken statt – ohne unübersichtlichen öffentlichen Badebetrieb.",
+        q: "Wie sorgt ihr für die Sicherheit der Kinder im Wasser?",
+        a: "Die Sicherheit hat für uns höchste Priorität. Alle unsere Schwimmlehrer sind ausgebildet und erfahren im Umgang mit Kindern und Erwachsenen. Durch unsere kleinen Gruppen haben die Trainer jedes Kind immer im Blick. Der Unterricht findet in kleinen Becken und in ruhiger Atmosphäre statt.",
       },
       {
-        q: "Wieviele Teilnehmer sind in einem Schwimmkurs?",
-        a: "Wir setzen auf kleine Gruppen, um individuell auf jeden eingehen zu können. In unseren Kinderkursen sind maximal 6 Kinder in einer Gruppe. Bei Erwachsenen- und Gesundheitskursen sind es maximal 8 Teilnehmer. So stellen wir sicher, dass niemand untergeht.",
+        q: "Wie viele Teilnehmer sind in einem Schwimmkurs?",
+        a: "Wir setzen auf kleine Gruppen, um individuell auf jeden eingehen zu können. In unseren Kinderkursen sind maximal 6 Kinder in einer Gruppe. Bei Erwachsenen- und Gesundheitskursen sind es maximal 8 Teilnehmer.",
       },
       {
         q: "Wie lange dauert ein Schwimmkurs?",
@@ -29,7 +25,7 @@ const categories = [
       },
       {
         q: "Wie kann ich die Schwimmschule erreichen?",
-        a: "Du erreichst uns am besten per E-Mail. Wir bemühen uns, alle Anfragen innerhalb von 24 Stunden (werktags) zu beantworten. Die genauen Kontaktdaten findest du auf der jeweiligen Standortseite.",
+        a: "Du erreichst uns am besten per E-Mail. Wir bemühen uns, alle Anfragen innerhalb von 24 Stunden (werktags) zu beantworten. Die Kontaktdaten und ein Kontaktformular findest du auf der Seite „Kontakt“.",
       },
     ],
   },
@@ -42,7 +38,7 @@ const categories = [
       },
       {
         q: "Kann man mit einem Neoprenanzug am Schwimmunterricht teilnehmen?",
-        a: "Unser Wasser ist mit 32 °C angenehm warm, sodass ein Neoprenanzug meist nicht nötig ist. Falls du oder dein Kind jedoch besonders schnell frieren, ist ein Neoprenanzug selbstverständlich erlaubt. Er bietet zudem etwas zusätzlichen Auftrieb.",
+        a: "Unser Wasser ist je nach Standort 28 bis 32 °C warm, sodass ein Neoprenanzug meist nicht nötig ist. Falls du oder dein Kind jedoch besonders schnell frieren, ist ein Neoprenanzug selbstverständlich erlaubt. Er bietet zudem etwas zusätzlichen Auftrieb.",
       },
       {
         q: "Darf ich Fotos oder Videoaufnahmen von meinem Kind während des Kurses machen?",
@@ -81,8 +77,12 @@ const anim = {
 const FAQ = () => (
   <>
     <Helmet>
-      <title>Häufige Fragen | SWIM1</title>
-      <meta name="description" content="Antworten auf die häufigsten Fragen zu unseren Schwimmkursen, der Anmeldung, Sicherheit und unseren Standorten." />
+      <title>Häufige Fragen | SWIM1 Schwimmschule</title>
+      <meta
+        name="description"
+        content="Antworten auf die häufigsten Fragen zu unseren Schwimmkursen, der Anmeldung, Sicherheit und unseren Standorten."
+      />
+      <link rel="canonical" href="https://swim1.de/faq" />
     </Helmet>
 
     <GlobalHeader />
@@ -132,9 +132,7 @@ const FAQ = () => (
                   <AccordionTrigger className="text-left font-semibold text-foreground hover:no-underline py-5">
                     {item.q}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground pb-5">
-                    {item.a}
-                  </AccordionContent>
+                  <AccordionContent className="text-muted-foreground pb-5">{item.a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
@@ -162,7 +160,7 @@ const FAQ = () => (
           transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
           className="text-primary-foreground/80 mb-8"
         >
-          Wir helfen dir gerne weiter. Finde deinen Standort und kontaktiere das Team vor Ort.
+          Wir helfen dir gerne weiter. Schreib uns über das Kontaktformular.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -170,11 +168,14 @@ const FAQ = () => (
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2, ease: "easeOut" }}
         >
-          <StandortDropdown
-            variant="orange-large"
-            label="Standorte entdecken"
-            align="center"
-          />
+          <Link
+            to="/kontakt"
+            onClick={() => window.scrollTo({ top: 0 })}
+            className="inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-base font-bold text-[#0C2D48] bg-[#C6FF00] hover:bg-[#B0E000] shadow-lg transition-all active:scale-[0.97]"
+            style={{ boxShadow: "0 8px 24px -4px rgba(198,255,0,0.35)" }}
+          >
+            Zum Kontakt <ArrowRight className="w-4 h-4" />
+          </Link>
         </motion.div>
       </div>
     </section>

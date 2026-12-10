@@ -10,7 +10,6 @@ import {
   ArrowDown,
   ChevronRight,
   Star,
-  Users,
   Baby,
   Fish,
   LifeBuoy,
@@ -38,6 +37,7 @@ import SectionDivider from "@/components/SectionDivider";
 import GoogleMapConsent from "@/components/GoogleMapConsent";
 import { MobileStickyCTA } from "@/components/MobileStickyCTA";
 import {
+  standorte,
   standortVonSlug,
   bietetKurs,
   nurBuchbareKurse,
@@ -61,15 +61,13 @@ const courses = [
         name: "Babyschwimmen",
         key: "babyschwimmen",
         interest: "baby",
-        desc: "Ab 3 Monaten – spielerisch das Wasser entdecken.",
-        descBuchung: "Ab 1,5 Monaten – mit einem Elternteil im Wasser.",
+        desc: "Ab 1,5 Monaten – mit einem Elternteil im Wasser.",
       },
       {
         name: "Eltern-Kind-Kurse",
         key: "eltern-kind-kurse",
         interest: "baby",
-        desc: "Ab 1 Jahr – gemeinsam mit Mama oder Papa.",
-        descBuchung: "1,5 bis 4 Jahre – gemeinsam mit Mama oder Papa.",
+        desc: "1,5 bis 4 Jahre – gemeinsam mit Mama oder Papa.",
       },
     ],
     courseKeys: ["babyschwimmen", "eltern-kind", "wassergewoehnung", "wassergewöhnung"],
@@ -173,7 +171,7 @@ const courses = [
     id: "aquareha",
     icon: HeartPulse,
     title: "Aqua Reha",
-    description: "Zurück zu alter Stärke. Auf Rezept, von Krankenkassen anerkannt.",
+    description: "In Planung: Bewegungstraining im warmen Wasser – gelenkschonend und in deinem Tempo.",
     subCourses: [],
     courseKeys: ["aquareha", "aqua-reha", "reha"],
     interest: "aquareha",
@@ -197,9 +195,9 @@ const interestOptions = [
 ];
 
 const trustStats = [
-  { value: "32 °C", label: "Wassertemperatur" },
-  { value: "5:1", label: "Betreuungsverhältnis" },
-  { value: "100 %", label: "Eigene Becken" },
+  { value: "28–32 °C", label: "Wasser je Standort" },
+  { value: "Max. 6", label: "Kinder je Gruppe" },
+  { value: `${standorte.filter((s) => s.modus === "buchung").length}`, label: "Standorte jetzt buchbar" },
   { value: `${googleGesamt.note} ★`, label: `${markenLabel("wellenflitzer")} bei Google` },
 ];
 
@@ -217,8 +215,6 @@ export interface LocationConfig {
   testimonials?: { name: string; location: string; text: string; course: string; stars: number }[];
   /** Preisübersicht unter der Kursliste (nur Standorte mit Direktbuchung). */
   faqs: { q: string; a: string }[];
-  /** Hinweis auf die Warteliste, z. B. "60+"; ohne Angabe entfällt der Hinweis. */
-  waitlistCount?: string;
   /** Eigene Kennzahlen für die blaue Leiste; ohne Angabe gelten die Standardwerte. */
   trustStats?: { value: string; label: string }[];
   /** Kurzer Hinweis in der mobilen Leiste am unteren Rand, z. B. "Eröffnung 2027". */
@@ -270,9 +266,7 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
       .map((c) => ({
         ...c,
         ohneUnterkurse: c.subCourses.length === 0,
-        subCourses: c.subCourses
-          .filter((sub) => bietetKurs(standort, sub.key as KursKey))
-          .map((sub) => ({ ...sub, desc: ("descBuchung" in sub && sub.descBuchung) || sub.desc })),
+        subCourses: c.subCourses.filter((sub) => bietetKurs(standort, sub.key as KursKey)),
       }))
       .filter((c) => (c.ohneUnterkurse ? bietetKurs(standort, c.id as KursKey) : c.subCourses.length > 0));
   }, [standort, istBuchung]);
@@ -469,7 +463,7 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
     "@context": "https://schema.org",
     "@type": ["LocalBusiness", "SportsActivityLocation"],
     name: `${marke} Schwimmschule ${config.displayName}`,
-    image: "https://swim1.de/logo.png",
+    image: "https://swim1.de/apple-touch-icon.png",
     url: canonicalUrl,
     address: {
       "@type": "PostalAddress",
@@ -548,7 +542,7 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
               {config.heroHeadline}
             </h1>
             <p className="text-base md:text-lg text-white/85 max-w-2xl mx-auto">
-              {config.heroSubline || "Kleine Gruppen · Zertifizierte Trainer · 32 °C warmes Wasser"}
+              {config.heroSubline || "Kleine Gruppen · Zertifizierte Trainer · Warmes Wasser"}
             </p>
           </motion.div>
 
@@ -608,13 +602,7 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
             transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
             className="mt-10 md:mt-14"
           >
-            {config.mapIframeSrc ? (
-              <GoogleMapConsent iframeSrc={config.mapIframeSrc} />
-            ) : (
-              <div className="w-full h-[200px] md:h-[250px] rounded-2xl bg-slate-100 flex items-center justify-center">
-                <p className="text-slate-400 text-sm font-medium">Kartenansicht folgt in Kürze</p>
-              </div>
-            )}
+            {config.mapIframeSrc && <GoogleMapConsent iframeSrc={config.mapIframeSrc} />}
           </motion.div>
 
           {/* Geo-Targeting Text */}
@@ -659,8 +647,7 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
               {config.courseHeading || "Unser Kursangebot"}
             </h2>
             <p className="text-slate-500">
-              {config.courseSubline ||
-                "Wähle eine Kategorie und sichere dir deinen Platz. Keine versteckten Kosten – transparente Preise."}
+              {config.courseSubline || "Wähle eine Kategorie und sichere dir deinen Platz."}
             </p>
           </motion.div>
 
@@ -867,32 +854,8 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
                   </h2>
                   <p className="text-slate-500">
                     {config.waitlistIntro ||
-                      (config.waitlistCount
-                        ? `Bereits über ${config.waitlistCount} Kursteilnehmer stehen auf der Liste. Trag dich jetzt unverbindlich ein, bevor die Warteliste schließt.`
-                        : "Trag dich jetzt unverbindlich ein und erfahre als Erstes, wann es losgeht.")}
+                      "Trag dich unverbindlich ein. Wer auf der Warteliste steht, erfährt als Erstes, wann es losgeht."}
                   </p>
-
-                  <div className="flex items-center justify-center gap-3 mt-5">
-                    <div className="flex -space-x-2">
-                      <div className="w-8 h-8 rounded-full bg-secondary border-2 border-white flex items-center justify-center">
-                        <Users className="w-4 h-4 text-[#0C2D48]" />
-                      </div>
-                      <div className="w-8 h-8 rounded-full bg-secondary border-2 border-white flex items-center justify-center text-xs font-bold text-[#0C2D48]">
-                        S
-                      </div>
-                      <div className="w-8 h-8 rounded-full bg-secondary/70 border-2 border-white flex items-center justify-center text-xs font-bold text-[#0C2D48]">
-                        T
-                      </div>
-                      <div className="w-8 h-8 rounded-full bg-blue-200/60 border-2 border-white flex items-center justify-center text-xs font-bold text-[#0C2D48]">
-                        J
-                      </div>
-                    </div>
-                    {config.waitlistCount && (
-                      <span className="text-sm font-semibold text-[#0C2D48]">
-                        {config.waitlistCount} Kursteilnehmer warten bereits
-                      </span>
-                    )}
-                  </div>
                 </div>
 
                 <form

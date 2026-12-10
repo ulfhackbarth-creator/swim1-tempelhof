@@ -246,7 +246,6 @@ const baueConfig = (slug: string): LocationConfig | null => {
       ...(f.kursstart ? [{ q: "Wann soll ich zum ersten Termin da sein?", a: f.kursstart }] : []),
       ...(f.kinderwagen ? [{ q: "Kann ich mit dem Kinderwagen kommen?", a: f.kinderwagen }] : []),
     ],
-    waitlistCount: "",
     metaTitle: `Schwimmkurse ${s.name} | Direkt online buchen | ${marke}`,
     metaDescription: `Schwimmkurse in ${s.name}: ${kursListe}. ${f.wasser} warmes Wasser, kleine Gruppen. Termine direkt online buchen.`,
   };

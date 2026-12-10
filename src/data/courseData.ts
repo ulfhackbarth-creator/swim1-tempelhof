@@ -38,7 +38,7 @@ export const heroContent: Record<
     video: "/videos/baby_kleinkinder_desktop.mp4",
     poster: "/videos/baby_kleinkinder_desktop_poster.jpg",
     headline: "Wasser gemeinsam erleben. Von Anfang an.",
-    subtext: "Ab 3 Monaten · Mit Elternteil · Warmes Wasser, ruhige Atmosphäre",
+    subtext: "Ab 1,5 Monaten · Mit Elternteil · Warmes Wasser, ruhige Atmosphäre",
   },
   erwachsene: {
     video: ["/videos/erwachsene_mobile.mp4", "/videos/erwachsene_desktop.mp4"],
@@ -52,13 +52,13 @@ export const heroContent: Record<
     video: "/videos/aquafitness_desktop.mp4",
     poster: "/videos/aquafitness_desktop_poster.jpg",
     headline: "Bewegung, die sich leicht anfühlt.",
-    subtext: "Gelenkschonend · Alle Level · 32 °C warmes Wasser",
+    subtext: "Gelenkschonend · Alle Level · Warmes Wasser",
   },
   reha: {
     video: "/videos/aquareha_desktop.mp4",
     poster: "/videos/aquareha_desktop_poster.jpg",
     headline: "Zurück zu alter Stärke.",
-    subtext: "Auf ärztliches Rezept · Krankenkassen-anerkannt · Medizinisch begleitet",
+    subtext: "In Planung für Berlin-Tempelhof und Köln-Vingst · Gelenkschonend · In deinem Tempo",
   },
 };
 
@@ -142,27 +142,27 @@ export const coursesByTab: Record<CourseTab, Course[]> = {
       text: "Intensiv, kompakt, effektiv: In den Schulferien täglich schwimmen – und in kurzer Zeit echte Fortschritte machen.",
       details:
         "Jeden Tag eine Stunde Schwimmunterricht – ideal für schnelle Fortschritte in den Ferien. Ob Seepferdchen oder Aufbaukurs, hier wird intensiv und mit viel Spaß trainiert.",
-      highlights: ["Tägliche Einheiten", "Alle Levels", "In den Schulferien"],
+      highlights: ["Tägliche Einheiten", "Alle Level", "In den Schulferien"],
     },
   ],
   wassergewoehnung: [
     {
       icon: Baby,
-      tag: "Ab 3 Monate",
+      tag: "Ab 1,5 Monaten",
       name: "Babyschwimmen",
       text: "Dein Baby entdeckt das Wasser – in deiner Nähe, in warmem Wasser, in kleinen Gruppen. Gemeinsame Zeit, die Vertrauen schafft.",
       details:
-        "Babyschwimmen fördert die motorische Entwicklung und stärkt die Bindung zwischen Eltern und Kind. In 32 °C warmem Wasser entdecken Babys spielerisch das Element Wasser.",
-      highlights: ["Ab 3 Monaten", "Mit Mama oder Papa", "32 °C Wassertemperatur"],
+        "Babyschwimmen fördert die motorische Entwicklung und stärkt die Bindung zwischen Eltern und Kind. In warmem Wasser entdecken Babys spielerisch das Element Wasser.",
+      highlights: ["Ab 1,5 Monaten", "Mit Mama oder Papa", "Warmes Wasser"],
     },
     {
       icon: Users,
-      tag: "Ab 1 Jahr",
+      tag: "1,5 bis 4 Jahre",
       name: "Eltern-Kind-Kurse",
       text: "Wasser erleben, Bindung stärken, erste Bewegungen üben – gemeinsam mit dir als Elternteil.",
       details:
-        "Kleinkinder ab 1 Jahr erkunden gemeinsam mit einem Elternteil das Wasser. Mit altersgerechten Spielen und Übungen wird Vertrauen aufgebaut und erste Schwimmbewegungen geübt.",
-      highlights: ["Ab 1 Jahr", "Spielerisches Lernen", "Vertrauensaufbau im Wasser"],
+        "Kleinkinder von 1,5 bis 4 Jahren erkunden gemeinsam mit einem Elternteil das Wasser. Mit altersgerechten Spielen und Übungen wird Vertrauen aufgebaut und erste Schwimmbewegungen geübt.",
+      highlights: ["1,5 bis 4 Jahre", "Spielerisches Lernen", "Vertrauensaufbau im Wasser"],
     },
   ],
   erwachsene: [
@@ -217,12 +217,12 @@ export const coursesByTab: Record<CourseTab, Course[]> = {
   reha: [
     {
       icon: HeartPulse,
-      tag: "Auf Rezept",
-      name: "Aquareha",
-      text: "Gezielte Bewegung im Wasser – nach Verletzungen, bei Gelenkbeschwerden oder auf ärztliche Empfehlung. Von den gesetzlichen Krankenkassen anerkannt.",
+      tag: "In Planung",
+      name: "Aqua Reha",
+      text: "Gezielte Bewegung im Wasser – nach Verletzungen, bei Gelenkbeschwerden oder auf ärztliche Empfehlung. Geplant für unsere neuen Standorte Berlin-Tempelhof und Köln-Vingst.",
       details:
-        "Aquareha ist ein medizinisch begleitetes Rehabilitationstraining im Wasser. Es hilft bei Gelenkbeschwerden, nach Operationen oder Verletzungen – verordnungsfähig auf Rezept.",
-      highlights: ["Auf ärztliches Rezept", "Krankenkassen-anerkannt", "Medizinisch begleitet"],
+        "Aqua Reha ist ein Bewegungstraining im warmen Wasser. Es hilft bei Gelenkbeschwerden, nach Operationen oder Verletzungen. Das Angebot ist für die neuen Standorte Berlin-Tempelhof und Köln-Vingst geplant (Start 2027). Über die Warteliste erfährst du, wann es losgeht.",
+      highlights: ["In Planung", "Berlin und Köln", "Gelenkschonend"],
     },
   ],
 };
@@ -237,33 +237,33 @@ export const gridClass: Record<CourseTab, string> = {
 
 export const trustStats: Record<CourseTab, { value: string; label: string }[]> = {
   kinderschwimmen: [
-    { value: "Ab 3,5 Jahre", label: "Kursstart" },
+    { value: "Ab 3,5 Jahren", label: "Kursstart" },
     { value: "Max. 6", label: "Kinder pro Gruppe" },
-    { value: "32 °C", label: "Wassertemperatur" },
+    { value: "28–32 °C", label: "Wasser je Standort" },
     { value: "Seepferdchen bis Gold", label: "Abzeichen" },
   ],
   wassergewoehnung: [
-    { value: "Ab 3 Monate", label: "Kursstart" },
+    { value: "Ab 1,5 Monaten", label: "Kursstart" },
     { value: "Mit Elternteil", label: "Begleitung" },
-    { value: "32 °C", label: "Wassertemperatur" },
+    { value: "28–32 °C", label: "Wasser je Standort" },
     { value: "Spielerisch", label: "Methodik" },
   ],
   erwachsene: [
     { value: "Kleine Gruppen", label: "Max. 8 Personen" },
     { value: "Diskretes Umfeld", label: "Ohne Zuschauer" },
-    { value: "32 °C", label: "Wassertemperatur" },
+    { value: "28–32 °C", label: "Wasser je Standort" },
     { value: "Jedes Level", label: "Anfänger bis Technik" },
   ],
   fitness: [
     { value: "Alle Level", label: "Für jeden" },
     { value: "Max. 8", label: "Teilnehmer" },
-    { value: "32 °C", label: "Wassertemperatur" },
+    { value: "28–32 °C", label: "Wasser je Standort" },
     { value: "Gelenkschonend", label: "Trainingsform" },
   ],
   reha: [
-    { value: "Auf Rezept", label: "Verordnungsfähig" },
-    { value: "Von Kassen", label: "Anerkannt" },
-    { value: "32 °C", label: "Wassertemperatur" },
-    { value: "Medizinisch", label: "Begleitet" },
+    { value: "In Planung", label: "Angebot" },
+    { value: "Berlin · Köln", label: "Geplante Standorte" },
+    { value: "Warmes Wasser", label: "Gelenkschonend" },
+    { value: "Dein Tempo", label: "Ohne Druck" },
   ],
 };
