@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,12 +33,16 @@ const subjectOptions = [
   "Frage zu einem Standort",
   "Frage zu Kursen/Warteliste",
   "Feedback",
+  "Technik & Engineering",
   "Sonstiges",
 ];
 
 const Kontakt = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Von der Seite Technik & Engineering kommt der Link mit ?thema=technik: Thema ist dann vorgewählt.
+  const [searchParams] = useSearchParams();
+  const vorgewaehlt = searchParams.get("thema") === "technik" ? "Technik & Engineering" : "";
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -46,7 +50,7 @@ const Kontakt = () => {
       first_name: "",
       last_name: "",
       email: "",
-      subject: "",
+      subject: vorgewaehlt,
       message: "",
       privacy: false as unknown as true,
     },

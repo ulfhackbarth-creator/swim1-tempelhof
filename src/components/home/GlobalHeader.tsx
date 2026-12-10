@@ -12,6 +12,7 @@ import {
   Users,
   Mail,
   ChevronDown,
+  Gauge,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import StandortDropdown from "@/components/StandortDropdown";
@@ -42,6 +43,7 @@ const chips = [
 
 const menuLinks = [
   { label: "Über uns", href: "/ueber-uns", Icon: Users },
+  { label: "Technik & Engineering", href: "/baedertechnik", Icon: Gauge },
   { label: "FAQ", href: "/faq", Icon: HelpCircle },
   { label: "Kontakt", href: "/kontakt", Icon: Mail },
 ];

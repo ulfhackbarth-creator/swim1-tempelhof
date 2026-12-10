@@ -86,6 +86,9 @@ const HomeFooter = () => (
             <Link to="/ueber-uns" onClick={scrollTop} className="hover:text-white transition-colors">
               Über uns
             </Link>
+            <Link to="/baedertechnik" onClick={scrollTop} className="hover:text-white transition-colors">
+              Technik &amp; Engineering
+            </Link>
             <Link to="/faq" onClick={scrollTop} className="hover:text-white transition-colors">
               FAQ
             </Link>

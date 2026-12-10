@@ -25,6 +25,7 @@ import AGB from "./pages/legal/AGB";
 import UeberUns from "./pages/UeberUns";
 import FAQ from "./pages/FAQ";
 import Kontakt from "./pages/Kontakt";
+import Baedertechnik from "./pages/Baedertechnik";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -72,6 +73,7 @@ const App = () => (
           <Route path="/faq" element={<FAQ />} />
           <Route path="/agb" element={<AGB />} />
           <Route path="/kontakt" element={<Kontakt />} />
+          <Route path="/baedertechnik" element={<Baedertechnik />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
