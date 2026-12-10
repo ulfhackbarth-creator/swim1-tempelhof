@@ -56,6 +56,7 @@ const validSubjects = [
   "Frage zu einem Standort",
   "Frage zu Kursen/Warteliste",
   "Feedback",
+  "Technik & Engineering",
   "Sonstiges",
 ];
 
