@@ -3,6 +3,7 @@ import LocationPageTemplate from "@/components/standorte/LocationPageTemplate";
 import type { LocationConfig } from "@/components/standorte/LocationPageTemplate";
 import { googleGesamt } from "@/data/testimonialData";
 import { markenLabel } from "@/data/standorteData";
+import { beckenFotos } from "@/data/standortFotos";
 
 const config: LocationConfig = {
   slug: "koeln-vingst",
@@ -26,6 +27,11 @@ const config: LocationConfig = {
   waitlistHeading: "Sei von Anfang an dabei – trag dich unverbindlich ein!",
   waitlistIntro:
     "Trag dich unverbindlich ein. Wer auf der Warteliste steht, erfährt als Erstes, wann die Kurse starten.",
+  beckenFoto: {
+    src: beckenFotos["koeln-vingst"].src,
+    alt: "Schwimmbecken am Standort Köln-Vingst",
+    caption: "Das Becken in Köln-Vingst",
+  },
   locationInfo: [
     { icon: MapPin, title: "Adresse", text: "Burgstraße 74, 51103 Köln" },
     { icon: Train, title: "ÖPNV", text: "Stadtbahn 9 und Bus 153/179 in wenigen Gehminuten" },

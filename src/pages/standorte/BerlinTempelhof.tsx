@@ -3,6 +3,7 @@ import LocationPageTemplate from "@/components/standorte/LocationPageTemplate";
 import type { LocationConfig } from "@/components/standorte/LocationPageTemplate";
 import { googleGesamt } from "@/data/testimonialData";
 import { markenLabel } from "@/data/standorteData";
+import { beckenFotos } from "@/data/standortFotos";
 
 const config: LocationConfig = {
   slug: "berlin-tempelhof",
@@ -26,6 +27,11 @@ const config: LocationConfig = {
   waitlistHeading: "Sei von Anfang an dabei – trag dich unverbindlich ein!",
   waitlistIntro:
     "Trag dich unverbindlich ein. Wer auf der Warteliste steht, erfährt als Erstes, wann die Kurse starten.",
+  beckenFoto: {
+    src: beckenFotos["berlin-tempelhof"].src,
+    alt: "Visualisierung des geplanten Schwimmbeckens am Standort Berlin-Tempelhof",
+    caption: "Das geplante Becken in Tempelhof",
+  },
   locationInfo: [
     { icon: MapPin, title: "Adresse", text: "Tempelhofer Damm 227, 12099 Berlin" },
     { icon: Train, title: "ÖPNV", text: "Direkte Anbindung an die U6" },

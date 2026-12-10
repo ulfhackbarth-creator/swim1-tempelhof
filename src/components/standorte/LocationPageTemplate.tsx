@@ -17,6 +17,7 @@ import {
   HeartPulse,
   CheckCircle2,
   ChevronDown,
+  Waves,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -211,6 +212,8 @@ export interface LocationConfig {
   heroBadge?: string;
   heroSubline?: string;
   locationInfo: { icon: LucideIcon; title: string; text: string }[];
+  /** Foto des Beckens im Abschnitt „Standort & Ausstattung“; ohne Angabe bleibt der Abschnitt ohne Bild. */
+  beckenFoto?: { src: string; alt: string; caption: string; position?: string };
   /** Nicht mehr angezeigt: Die Seite zeigt nur noch echte Google-Bewertungen (src/data/testimonialData.ts). */
   testimonials?: { name: string; location: string; text: string; course: string; stars: number }[];
   /** Preisübersicht unter der Kursliste (nur Standorte mit Direktbuchung). */
@@ -238,6 +241,30 @@ export interface LocationConfig {
 }
 
 /* ─── COMPONENT ─── */
+
+/* ─── Beckenfoto: an jedem Standort gleich gerahmt ─── */
+const BeckenFoto = ({ foto }: { foto: NonNullable<LocationConfig["beckenFoto"]> }) => (
+  <motion.figure
+    initial={{ opacity: 0, y: 15 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.4, ease: "easeOut" }}
+    className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-secondary shadow-xl shadow-slate-300/40"
+  >
+    <img
+      src={foto.src}
+      alt={foto.alt}
+      loading="lazy"
+      decoding="async"
+      className="absolute inset-0 w-full h-full object-cover"
+      style={foto.position ? { objectPosition: foto.position } : undefined}
+    />
+    <figcaption className="absolute left-4 bottom-4 inline-flex items-center gap-2 rounded-full bg-[#0C2D48]/85 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold text-white">
+      <Waves className="w-3.5 h-3.5" strokeWidth={2} />
+      {foto.caption}
+    </figcaption>
+  </motion.figure>
+);
 
 const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
   const formRef = useRef<HTMLDivElement>(null);
@@ -559,7 +586,7 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
 
       {/* ═══════════ 2. STANDORT & AUSSTATTUNG ═══════════ */}
       <section className="py-16 md:py-32 bg-white">
-        <div className="max-w-4xl mx-auto px-6">
+        <div className={`${config.beckenFoto ? "max-w-6xl" : "max-w-4xl"} mx-auto px-6`}>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -573,25 +600,33 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
             <p className="text-slate-500">Alles, was du brauchst – an einem Ort.</p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10">
-            {config.locationInfo.map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: i * 0.08, ease: "easeOut" }}
-                className="flex items-start gap-5"
-              >
-                <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center">
-                  <item.icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-1">{item.title}</h3>
-                  <p className="text-slate-600 leading-relaxed">{item.text}</p>
-                </div>
-              </motion.div>
-            ))}
+          {/* Mit Beckenfoto: Foto links, Angaben rechts. Ohne Foto: Angaben in zwei Spalten wie bisher. */}
+          <div className={config.beckenFoto ? "grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center" : ""}>
+            {config.beckenFoto && <BeckenFoto foto={config.beckenFoto} />}
+            <div
+              className={
+                config.beckenFoto ? "grid grid-cols-1 gap-7" : "grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10"
+              }
+            >
+              {config.locationInfo.map((item, i) => (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.08, ease: "easeOut" }}
+                  className="flex items-start gap-5"
+                >
+                  <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center">
+                    <item.icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-slate-900 mb-1">{item.title}</h3>
+                    <p className="text-slate-600 leading-relaxed">{item.text}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
 
           {/* Google Maps */}
@@ -600,7 +635,7 @@ const LocationPageTemplate = ({ config }: { config: LocationConfig }) => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
-            className="mt-10 md:mt-14"
+            className="mt-10 md:mt-14 max-w-4xl mx-auto"
           >
             {config.mapIframeSrc && <GoogleMapConsent iframeSrc={config.mapIframeSrc} />}
           </motion.div>

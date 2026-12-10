@@ -5,6 +5,7 @@ import NotFound from "@/pages/NotFound";
 import { standortVonSlug, markenLabel, wellenflitzerHinweis } from "@/data/standorteData";
 import type { KursKey } from "@/data/standorteData";
 import { googleNoten } from "@/data/testimonialData";
+import { beckenFotos } from "@/data/standortFotos";
 
 /**
  * Standortseiten der WellenFlitzer-Standorte (Direktbuchung).
@@ -197,6 +198,14 @@ const baueConfig = (slug: string): LocationConfig | null => {
       postalCode: plz,
     },
     mapIframeSrc: `https://www.google.com/maps?q=${encodeURIComponent(s.address)}&z=15&output=embed`,
+    beckenFoto: beckenFotos[slug]
+      ? {
+          src: beckenFotos[slug].src,
+          position: beckenFotos[slug].position,
+          alt: `Schwimmbecken am Standort ${s.name}`,
+          caption: `Das Becken in ${f.ort}`,
+        }
+      : undefined,
     locationInfo: [
       { icon: MapPin, title: "Adresse", text: s.address },
       { icon: Train, title: "ÖPNV", text: f.oepnv },
