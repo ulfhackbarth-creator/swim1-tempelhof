@@ -52,6 +52,20 @@ const bausteine = [
   },
 ];
 
+/** Was die Steuerung tut. Dieselben Angaben stehen im Schema darunter. */
+const steuerung = [
+  { titel: "Messen", text: "Chlor, pH-Wert, Redox, Temperatur" },
+  { titel: "Regeln", text: "Pumpe, Dosierung, Heizung, Lüftung" },
+];
+
+/**
+ * Kurzes Stück Signallinie zwischen zwei Karten, gepunktet wie im Schema.
+ * Schmal: nach oben zur Karte darüber. Breit: nach links zur Steuerung oder zur Nachbarkarte.
+ */
+const SIGNAL =
+  "pointer-events-none absolute left-1/2 bottom-full h-5 border-l-2 border-dotted border-[#0C2D48]/40 " +
+  "lg:left-auto lg:right-full lg:bottom-auto lg:top-1/2 lg:h-0 lg:w-6 lg:border-l-0 lg:border-t-2";
+
 const schritte = [
   { titel: "Auslegung", text: "Raum, Nutzung und Anschlüsse aufnehmen. Becken und Technik berechnen." },
   { titel: "Engineering", text: "Module zusammenstellen. Schnittstellen zum Gebäude festlegen." },
@@ -60,7 +74,12 @@ const schritte = [
   { titel: "Betrieb", text: "Übergabe mit Dokumentation und Wartungsplan." },
 ];
 
-const gebaeude = ["Fläche mit passender Traglast und Raumhöhe", "Strom, Wasser und Abwasser", "Wärmeanschluss", "Wege für Außenluft und Fortluft"];
+const gebaeude = [
+  "Fläche mit passender Traglast und Raumhöhe",
+  "Strom, Wasser und Abwasser",
+  "Wärmeanschluss",
+  "Wege für Außenluft und Fortluft",
+];
 const system = [
   "Becken mit Plattformen",
   "Wasseraufbereitung mit Messtechnik",
@@ -70,10 +89,18 @@ const system = [
 ];
 
 const zielgruppen = [
-  { Icon: GraduationCap, titel: "Kommunen und Schulträger", text: "Lehrschwimmbecken für den Schwimmunterricht, auch im Bestand." },
+  {
+    Icon: GraduationCap,
+    titel: "Kommunen und Schulträger",
+    text: "Lehrschwimmbecken für den Schwimmunterricht, auch im Bestand.",
+  },
   { Icon: Stethoscope, titel: "Kliniken, Reha und Pflege", text: "Therapie- und Bewegungsbäder mit warmem Wasser." },
   { Icon: Waves, titel: "Schwimmschulen und Vereine", text: "Kursbäder für kleine Gruppen." },
-  { Icon: Building2, titel: "Eigentümer und Entwickler", text: "Bestandsflächen umnutzen, zum Beispiel frühere Handelsflächen." },
+  {
+    Icon: Building2,
+    titel: "Eigentümer und Entwickler",
+    text: "Bestandsflächen umnutzen, zum Beispiel frühere Handelsflächen.",
+  },
 ];
 
 const referenz = [
@@ -106,7 +133,11 @@ const Baedertechnik = () => (
     {/* ─── HERO ─── */}
     <section className="bg-gradient-water">
       <div className="max-w-6xl mx-auto px-6 py-14 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: "easeOut" }}>
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+        >
           <p className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/85 mb-6">
             <span className="h-1.5 w-1.5 rounded-full bg-[#C6FF00]" />
             Technik &amp; Engineering · SWIM1 Berlin
@@ -168,46 +199,57 @@ const Baedertechnik = () => (
     <section id="system" className="py-16 md:py-24 bg-white scroll-mt-4">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div {...einblenden} className="max-w-2xl mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4">Ein System, fünf Module.</h2>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+            Ein System, fünf Module.
+          </h2>
           <p className="text-slate-600 text-lg leading-relaxed">
             Jedes Modul ist auf die anderen abgestimmt. Die Steuerung verbindet sie zu einer Anlage.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
-          {bausteine.map((m, i) => (
-            <motion.div
-              key={m.titel}
-              {...einblenden}
-              transition={{ duration: 0.45, delay: i * 0.06, ease: "easeOut" }}
-              className="rounded-3xl border border-slate-200 bg-white p-7 shadow-soft"
-            >
-              <div className="flex items-center justify-between mb-5">
-                <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center">
-                  <m.Icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
-                </div>
-                <span className="text-sm font-semibold text-slate-300">0{i + 1}</span>
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">{m.titel}</h3>
-              <p className="text-slate-600 leading-relaxed">{m.text}</p>
-            </motion.div>
-          ))}
-          <motion.div
-            {...einblenden}
-            transition={{ duration: 0.45, delay: 0.3, ease: "easeOut" }}
-            className="rounded-3xl bg-[#0C2D48] p-7 text-white"
-          >
+        {/* Ein Rahmen für das ganze System: die Steuerung links (schmal: oben), daneben die fünf Module. */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 rounded-[2rem] bg-secondary p-3 sm:p-5 lg:p-6">
+          <motion.div {...einblenden} className="flex flex-col rounded-3xl bg-[#0C2D48] p-7 text-white">
             <div className="flex items-center justify-between mb-5">
               <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center">
                 <Gauge className="w-7 h-7 text-[#C6FF00]" strokeWidth={1.5} />
               </div>
-              <span className="text-sm font-semibold text-white/40">verbindet alles</span>
+              <span className="text-sm font-semibold text-white/50">verbindet alles</span>
             </div>
-            <h3 className="text-xl font-bold mb-2">Steuerung</h3>
+            <h3 className="text-xl lg:text-2xl font-bold mb-2">Steuerung</h3>
             <p className="text-white/80 leading-relaxed">
               Mess-, Steuer- und Regeltechnik führt Wasser, Wärme und Luft in einem System zusammen.
             </p>
+            <dl className="mt-6 lg:mt-auto grid grid-cols-2 lg:grid-cols-1 gap-x-5 gap-y-5 border-t border-white/15 pt-6">
+              {steuerung.map((p) => (
+                <div key={p.titel}>
+                  <dt className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#C6FF00]">{p.titel}</dt>
+                  <dd className="text-[15px] leading-snug text-white/85">{p.text}</dd>
+                </div>
+              ))}
+            </dl>
           </motion.div>
+
+          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-6">
+            {bausteine.map((m, i) => (
+              <motion.div
+                key={m.titel}
+                {...einblenden}
+                transition={{ duration: 0.45, delay: i * 0.06, ease: "easeOut" }}
+                className={`relative rounded-3xl border border-slate-200 bg-white p-7 shadow-soft ${i === 0 ? "sm:col-span-2" : ""}`}
+              >
+                <span aria-hidden="true" className={SIGNAL} />
+                <div className="flex items-center justify-between mb-5">
+                  <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center">
+                    <m.Icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
+                  </div>
+                  <span className="text-sm font-semibold text-slate-300">0{i + 1}</span>
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">{m.titel}</h3>
+                <p className="text-slate-600 leading-relaxed">{m.text}</p>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -283,7 +325,9 @@ const Baedertechnik = () => (
             </ul>
           </div>
           <div className="rounded-3xl border-2 border-[#0C2D48] p-7 md:p-8">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#0C2D48] mb-4">Das System bringt mit</h3>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-[#0C2D48] mb-4">
+              Das System bringt mit
+            </h3>
             <ul className="space-y-2.5 text-slate-700">
               {system.map((p) => (
                 <li key={p} className="flex items-start gap-3">
@@ -405,8 +449,8 @@ const Baedertechnik = () => (
           </div>
         </motion.div>
         <p className="mt-8 text-sm text-slate-500 leading-relaxed">
-          Ein Angebot der SWIM1 Berlin GmbH. Standort: Tempelhofer Hafen, Tempelhofer Damm 227, 12099 Berlin (im
-          Aufbau, Eröffnung 2027). Stand {STAND}: Das System ist in Entwicklung.
+          Ein Angebot der SWIM1 Berlin GmbH. Standort: Tempelhofer Hafen, Tempelhofer Damm 227, 12099 Berlin (im Aufbau,
+          Eröffnung 2027). Stand {STAND}: Das System ist in Entwicklung.
         </p>
       </div>
     </section>
