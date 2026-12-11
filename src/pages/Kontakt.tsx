@@ -33,16 +33,23 @@ const subjectOptions = [
   "Frage zu einem Standort",
   "Frage zu Kursen/Warteliste",
   "Feedback",
+  "Bäder & Immobilien",
   "Technik & Engineering",
   "Sonstiges",
 ];
 
+/** Vorwahl des Themas über den Link: /kontakt?thema=pools oder ?thema=technik. Die Themen müssen in subjectOptions stehen. */
+const themaAusLink: Record<string, string> = {
+  pools: "Bäder & Immobilien",
+  technik: "Technik & Engineering",
+};
+
 const Kontakt = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  // Von der Seite Technik & Engineering kommt der Link mit ?thema=technik: Thema ist dann vorgewählt.
+  // Aus dem Bereich „Für Bäder und Immobilien“ kommt der Link mit ?thema=…: Das Thema ist dann vorgewählt.
   const [searchParams] = useSearchParams();
-  const vorgewaehlt = searchParams.get("thema") === "technik" ? "Technik & Engineering" : "";
+  const vorgewaehlt = themaAusLink[searchParams.get("thema") ?? ""] ?? "";
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),

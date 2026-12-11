@@ -15,8 +15,8 @@ import {
   Stethoscope,
   Waves,
 } from "lucide-react";
-import GlobalHeader from "@/components/home/GlobalHeader";
 import HomeFooter from "@/components/home/HomeFooter";
+import { PoolsHeader } from "@/components/pools/PoolsBausteine";
 import { PrinzipschemaGrafik, PrinzipschemaLegende, PrinzipschemaListe } from "@/components/technik/Prinzipschema";
 import tempelhofBecken from "@/assets/standorte/becken-berlin-tempelhof.jpg";
 import tempelhofUebersicht from "@/assets/technik/tempelhof-uebersicht.jpg";
@@ -126,9 +126,9 @@ const Baedertechnik = () => (
         name="description"
         content="SWIM1 Berlin entwickelt modulare Bädertechnik für Lehr- und Therapiebäder: Becken, Wasseraufbereitung, Heizung, Wärmerückgewinnung und Lüftung als ein System."
       />
-      <link rel="canonical" href="https://swim1.de/baedertechnik" />
+      <link rel="canonical" href="https://swim1.de/pools/technik" />
     </Helmet>
-    <GlobalHeader />
+    <PoolsHeader />
 
     {/* ─── HERO ─── */}
     <section className="bg-gradient-water">
