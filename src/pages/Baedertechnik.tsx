@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -20,6 +21,8 @@ import { PoolsHeader } from "@/components/pools/PoolsBausteine";
 import { PrinzipschemaGrafik, PrinzipschemaLegende, PrinzipschemaListe } from "@/components/technik/Prinzipschema";
 import tempelhofBecken from "@/assets/standorte/becken-berlin-tempelhof.jpg";
 import tempelhofUebersicht from "@/assets/technik/tempelhof-uebersicht.jpg";
+import technikraum from "@/assets/technik/technikraum.jpg";
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 
 /** Stand der Angaben auf dieser Seite. Bei Änderungen an der Planung mitziehen. */
 const STAND = "Dezember 2026";
@@ -118,6 +121,100 @@ const einblenden = {
   transition: { duration: 0.5, ease: "easeOut" as const },
 };
 
+/** Bilder im Kopf der Seite: Becken und Technik zum Umschalten. Beide sind Visualisierungen. */
+const kopfBilder = [
+  {
+    label: "Becken",
+    Icon: Waves,
+    src: tempelhofBecken,
+    alt: "Visualisierung eines aufgestellten Schwimmbeckens mit Treppe und Lüftungskanal an der Decke",
+    unterschrift: "Visualisierung: geplantes Becken in Tempelhof",
+  },
+  {
+    label: "Technik",
+    Icon: Gauge,
+    src: technikraum,
+    alt: "Visualisierung eines Technikraums: zwei Filterbehälter und Pumpen auf vorgefertigten Rahmen, Dosierwand, Kanister und Lüftungskanal",
+    unterschrift: "Visualisierung: Technikmodule, System in Entwicklung",
+  },
+];
+
+const KopfBilder = () => {
+  const [api, setApi] = useState<CarouselApi>();
+  const [aktiv, setAktiv] = useState(0);
+
+  useEffect(() => {
+    if (!api) return;
+    const beiAuswahl = () => setAktiv(api.selectedScrollSnap());
+    beiAuswahl();
+    api.on("select", beiAuswahl);
+    return () => {
+      api.off("select", beiAuswahl);
+    };
+  }, [api]);
+
+  const { Icon: UnterschriftIcon, unterschrift } = kopfBilder[aktiv];
+
+  return (
+    <motion.figure
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
+      className="relative overflow-hidden rounded-[2rem] bg-[#0C2D48] shadow-2xl shadow-black/30"
+    >
+      <Carousel setApi={setApi} aria-label="Bilder: Becken und Technik">
+        <CarouselContent className="ml-0">
+          {kopfBilder.map((b, i) => (
+            <CarouselItem
+              key={b.label}
+              className="pl-0"
+              aria-label={`Bild ${i + 1} von ${kopfBilder.length}: ${b.label}`}
+            >
+              <div className="relative aspect-[4/3]">
+                <img
+                  src={b.src}
+                  alt={b.alt}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  decoding="async"
+                  loading={i === 0 ? "eager" : "lazy"}
+                  draggable={false}
+                />
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
+      <div
+        role="group"
+        aria-label="Bild wählen"
+        className="absolute left-4 top-4 inline-flex gap-1 rounded-full bg-[#0C2D48]/85 backdrop-blur-sm p-1"
+      >
+        {kopfBilder.map((b, i) => (
+          <button
+            key={b.label}
+            type="button"
+            onClick={() => api?.scrollTo(i)}
+            aria-pressed={aktiv === i}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+              aktiv === i ? "bg-[#C6FF00] text-[#0C2D48]" : "text-white hover:bg-white/10"
+            }`}
+          >
+            <b.Icon className="w-3.5 h-3.5" strokeWidth={2} />
+            {b.label}
+          </button>
+        ))}
+      </div>
+      <figcaption
+        aria-live="polite"
+        className="absolute left-4 bottom-4 max-w-[calc(100%-2rem)] inline-flex items-center gap-2 rounded-2xl bg-[#0C2D48]/85 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold text-white"
+      >
+        <UnterschriftIcon className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={2} />
+        {unterschrift}
+      </figcaption>
+    </motion.figure>
+  );
+};
+
 const Baedertechnik = () => (
   <div className="min-h-screen md:hyphens-manual">
     <Helmet>
@@ -175,23 +272,7 @@ const Baedertechnik = () => (
           </div>
         </motion.div>
 
-        <motion.figure
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
-          className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-[#0C2D48] shadow-2xl shadow-black/30"
-        >
-          <img
-            src={tempelhofBecken}
-            alt="Visualisierung eines aufgestellten Schwimmbeckens mit Treppe und Lüftungskanal an der Decke"
-            className="absolute inset-0 w-full h-full object-cover"
-            decoding="async"
-          />
-          <figcaption className="absolute left-4 bottom-4 max-w-[calc(100%-2rem)] inline-flex items-center gap-2 rounded-2xl bg-[#0C2D48]/85 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold text-white">
-            <Waves className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={2} />
-            Visualisierung: geplantes Becken in Tempelhof
-          </figcaption>
-        </motion.figure>
+        <KopfBilder />
       </div>
     </section>
 
