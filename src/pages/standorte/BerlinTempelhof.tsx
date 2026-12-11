@@ -10,7 +10,6 @@ const config: LocationConfig = {
   mapIframeSrc: "https://www.google.com/maps?q=Tempelhofer%20Damm%20227%2C%2012099%20Berlin&z=15&output=embed",
   displayName: "Berlin-Tempelhof",
   heroHeadline: "SWIM1 kommt nach Berlin-Tempelhof! Eröffnung 2027.",
-  heroBadge: "Bald in deiner Nähe!",
   heroSubline: "Kleine Gruppen · Warmes Wasser · Kurse für Kinder und Erwachsene",
   heroVideos: ["/videos/standort_desktop.mp4"],
   heroPoster: "/videos/standort_desktop_poster.jpg",

@@ -10,7 +10,6 @@ const config: LocationConfig = {
   mapIframeSrc: "https://www.google.com/maps?q=Burgstra%C3%9Fe%2074%2C%2051103%20K%C3%B6ln&z=15&output=embed",
   displayName: "Köln-Vingst",
   heroHeadline: "SWIM1 kommt nach Köln-Vingst! Start April 2027.",
-  heroBadge: "Bald in deiner Nähe!",
   heroSubline: "Kleine Gruppen · Kurse für Babys, Kinder und Erwachsene · Warteliste offen",
   heroVideos: ["/videos/standort_desktop.mp4"],
   heroPoster: "/videos/standort_desktop_poster.jpg",

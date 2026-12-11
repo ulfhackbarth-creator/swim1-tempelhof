@@ -32,12 +32,13 @@ const StandortZeile = ({ s, extern }: { s: Standort; extern: boolean }) => (
     </div>
     <div className="flex flex-col min-w-0 flex-1">
       <span className="font-semibold text-sm">{s.name}</span>
-      <span className="text-xs text-muted-foreground truncate">
+      {/* Kurzer Zusatz, damit die Zeile in die Auswahl passt. Ohne `truncate`: ein längerer Markenname bricht um, statt abgeschnitten zu werden. */}
+      <span className="text-xs text-muted-foreground">
         {s.marke === "wellenflitzer" ? `${markenLabel(s.marke)} · ` : ""}
         {s.modus === "buchung"
           ? extern
             ? "Jetzt buchen"
-            : s.center
+            : "Kurse & Buchung"
           : s.hinweis
             ? `${s.hinweis} · Warteliste`
             : s.center}
