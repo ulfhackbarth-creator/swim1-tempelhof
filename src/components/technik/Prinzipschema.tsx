@@ -5,6 +5,8 @@
  * Der Lime-Rahmen mit dem Schild „SWIM1 System“ ist die Systemgrenze: innen die Module
  * (Nummern wie im Abschnitt „Ein System, fünf Module“), außen die Anschlüsse des Gebäudes.
  * Die Halle ist bewusst nicht gezeichnet: Ein Rahmen um alles ist leichter zu verstehen.
+ * Bewegung: Luft, Wasser und Wärme laufen in Flussrichtung, Signale langsam. Wer im System
+ * „Bewegung reduzieren“ eingestellt hat, sieht das stehende Bild.
  */
 import { Waves } from "lucide-react";
 
@@ -84,6 +86,48 @@ const Anschluss = ({ y, farbe = WEISS }: { y: number; farbe?: string }) => (
   <circle cx={892} cy={y} r={5.5} fill={BLAU} stroke={farbe} strokeWidth={2} />
 );
 
+/** Bewegung der Linien. Die Klassen gelten nur in dieser Grafik (Präfix ps-). */
+const BEWEGUNG = `
+@keyframes ps-luft { to { stroke-dashoffset: -13; } }
+@keyframes ps-fluss { to { stroke-dashoffset: -22; } }
+@keyframes ps-signal { to { stroke-dashoffset: -7; } }
+@keyframes ps-puls { 50% { opacity: 0.35; } }
+.ps-luft { animation: ps-luft 1s linear infinite; }
+.ps-fluss { stroke-dasharray: 12 10; animation: ps-fluss 1.5s linear infinite; }
+.ps-signal { animation: ps-signal 1.4s linear infinite; }
+.ps-signal-zurueck { animation: ps-signal 1.4s linear infinite reverse; }
+.ps-puls { animation: ps-puls 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ps-luft, .ps-signal, .ps-signal-zurueck, .ps-puls { animation: none; }
+  .ps-fluss { stroke-dasharray: none; animation: none; }
+}
+`;
+
+/** Leitung mit Fluss: gedimmte Grundlinie, darauf helle Abschnitte, die in Richtung des Pfads laufen. */
+const Fluss = ({
+  d,
+  farbe,
+  pfeil,
+  breite = 3,
+}: {
+  d: string;
+  farbe: string;
+  pfeil?: "aqua" | "lime";
+  breite?: number;
+}) => (
+  <>
+    <path
+      d={d}
+      fill="none"
+      stroke={farbe}
+      strokeOpacity={0.35}
+      strokeWidth={breite}
+      markerEnd={pfeil ? `url(#pfeil-${pfeil})` : undefined}
+    />
+    <path d={d} fill="none" stroke={farbe} strokeWidth={breite} className="ps-fluss" />
+  </>
+);
+
 export const PrinzipschemaGrafik = () => (
   <svg
     viewBox="0 22 1040 630"
@@ -121,6 +165,7 @@ export const PrinzipschemaGrafik = () => (
         </marker>
       ))}
     </defs>
+    <style>{BEWEGUNG}</style>
 
     {/* Systemgrenze: ein Rahmen um Becken und Technikmodule */}
     <rect
@@ -185,6 +230,7 @@ export const PrinzipschemaGrafik = () => (
       strokeWidth={2.5}
       strokeDasharray="7 6"
       markerEnd="url(#pfeil-weiss)"
+      className="ps-luft"
     />
     <path
       d="M144 378 V194 H534"
@@ -193,6 +239,7 @@ export const PrinzipschemaGrafik = () => (
       strokeWidth={2.5}
       strokeDasharray="7 6"
       markerEnd="url(#pfeil-weiss)"
+      className="ps-luft"
     />
     <text x={116} y={140} fill={WEISS} fontSize={13.5} fontWeight={500}>
       Zuluft, trocken und vorgewärmt
@@ -203,11 +250,11 @@ export const PrinzipschemaGrafik = () => (
 
     {/* Lüftungsgerät: 04 Wärmerückgewinnung und 05 Lüftung */}
     <rect x={540} y={120} width={280} height={104} rx={12} fill={BLAU} stroke={WEISS} strokeWidth={1.5} />
-    <path d="M820 150 H540" fill="none" stroke={WEISS} strokeWidth={2.5} strokeDasharray="7 6" />
-    <path d="M540 194 H820" fill="none" stroke={WEISS} strokeWidth={2.5} strokeDasharray="7 6" />
+    <path d="M820 150 H540" fill="none" stroke={WEISS} strokeWidth={2.5} strokeDasharray="7 6" className="ps-luft" />
+    <path d="M540 194 H820" fill="none" stroke={WEISS} strokeWidth={2.5} strokeDasharray="7 6" className="ps-luft" />
     <rect x={650} y={134} width={60} height={76} rx={8} fill={BLAU} stroke={LIME} strokeWidth={2} />
-    <path d="M668 196 V154" fill="none" stroke={LIME} strokeWidth={2.5} markerEnd="url(#pfeil-lime)" />
-    <path d="M692 196 V154" fill="none" stroke={LIME} strokeWidth={2.5} markerEnd="url(#pfeil-lime)" />
+    <Fluss d="M668 196 V154" farbe={LIME} pfeil="lime" breite={2.5} />
+    <Fluss d="M692 196 V154" farbe={LIME} pfeil="lime" breite={2.5} />
     <Nummer x={540} y={91} n="04" />
     <text x={573} y={105} fill={LIME} fontSize={15} fontWeight={600}>
       Wärmerückgewinnung
@@ -218,11 +265,11 @@ export const PrinzipschemaGrafik = () => (
     </text>
 
     {/* 02 Wasseraufbereitung */}
-    <path d="M390 449 H450" fill="none" stroke={AQUA} strokeWidth={3} markerEnd="url(#pfeil-aqua)" />
-    <path d="M542 449 H572" fill="none" stroke={AQUA} strokeWidth={3} />
-    <path d="M612 449 H640" fill="none" stroke={AQUA} strokeWidth={3} markerEnd="url(#pfeil-aqua)" />
-    <path d="M720 449 H750" fill="none" stroke={AQUA} strokeWidth={3} markerEnd="url(#pfeil-aqua)" />
-    <path d="M860 449 H874 V594 H240 V538" fill="none" stroke={AQUA} strokeWidth={3} markerEnd="url(#pfeil-aqua)" />
+    <Fluss d="M390 449 H450" farbe={AQUA} pfeil="aqua" />
+    <Fluss d="M542 449 H572" farbe={AQUA} />
+    <Fluss d="M612 449 H640" farbe={AQUA} pfeil="aqua" />
+    <Fluss d="M720 449 H750" farbe={AQUA} pfeil="aqua" />
+    <Fluss d="M860 449 H874 V594 H240 V538" farbe={AQUA} pfeil="aqua" />
     <Kasten x={450} y={414} w={92} h={70} zeilen={["Schwall-", "wasser"]} farbe={AQUA} />
     <circle cx={592} cy={449} r={20} fill={BLAU} stroke={AQUA} strokeWidth={1.5} />
     <path d="M585 439 L602 449 L585 459 Z" fill={AQUA} />
@@ -244,18 +291,18 @@ export const PrinzipschemaGrafik = () => (
     </text>
 
     {/* 03 Heizung */}
-    <path d="M800 369 V412" fill="none" stroke={LIME} strokeWidth={3} markerEnd="url(#pfeil-lime)" />
+    <Fluss d="M800 369 V412" farbe={LIME} pfeil="lime" />
     <Kasten x={735} y={299} w={130} h={70} zeilen={["Heizung", "Wärmeübergabe"]} farbe={LIME} fett />
     <Nummer x={747} y={290} n="03" />
 
     {/* Steuerung und Signale */}
     <g fill="none" stroke={WEISS} strokeOpacity={0.7} strokeWidth={1.5} strokeDasharray="2 5" strokeLinecap="round">
-      <path d="M450 334 H360 V396" />
-      <path d="M620 299 V226" />
-      <path d="M592 369 V427" />
-      <path d="M700 334 H733" />
+      <path d="M450 334 H360 V396" className="ps-signal-zurueck" />
+      <path d="M620 299 V226" className="ps-signal" />
+      <path d="M592 369 V427" className="ps-signal" />
+      <path d="M700 334 H733" className="ps-signal" />
     </g>
-    <circle cx={360} cy={402} r={5} fill={WEISS} />
+    <circle cx={360} cy={402} r={5} fill={WEISS} className="ps-puls" />
     <text x={350} y={325} textAnchor="end" fill={WEISS} fillOpacity={0.75} fontSize={13}>
       Chlor · pH · Redox · Temperatur
     </text>
@@ -272,6 +319,7 @@ export const PrinzipschemaGrafik = () => (
       strokeWidth={2.5}
       strokeDasharray="7 6"
       markerEnd="url(#pfeil-weiss)"
+      className="ps-luft"
     />
     <path
       d="M820 194 H998"
@@ -280,8 +328,9 @@ export const PrinzipschemaGrafik = () => (
       strokeWidth={2.5}
       strokeDasharray="7 6"
       markerEnd="url(#pfeil-weiss)"
+      className="ps-luft"
     />
-    <path d="M1000 334 H871" fill="none" stroke={LIME} strokeWidth={3} markerEnd="url(#pfeil-lime)" />
+    <Fluss d="M1000 334 H871" farbe={LIME} pfeil="lime" />
     <path d="M1000 520 H898" fill="none" stroke={WEISS} strokeOpacity={0.7} strokeWidth={2} />
     <Anschluss y={150} />
     <Anschluss y={194} />
