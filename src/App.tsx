@@ -48,6 +48,13 @@ const App = () => (
           property="og:description"
           content="Premium Schwimmschule in Berlin. Vom Seepferdchen bis zur perfekten Kraultechnik."
         />
+        <meta property="og:image" content="https://swim1.de/videos/kinderschwimmen_desktop_poster.jpg" />
+        <meta name="twitter:title" content="SWIM1 Schwimmschule | Schwimmkurse für Kinder & Erwachsene" />
+        <meta
+          name="twitter:description"
+          content="Premium Schwimmschule in Berlin. Vom Seepferdchen bis zur perfekten Kraultechnik."
+        />
+        <meta name="twitter:image" content="https://swim1.de/videos/kinderschwimmen_desktop_poster.jpg" />
       </Helmet>
       <BrowserRouter>
         <Routes>
