@@ -9,7 +9,7 @@ import tempelhofUebersicht from "@/assets/technik/tempelhof-uebersicht.jpg";
  * Bereich „Für Bäder und Immobilien“: eine Seite mit vier Boxen, je eine pro Zielgruppe.
  * Ein Klick auf eine Box zeigt darunter die Details. Die Auswahl steht als Anker in der Adresse (/pools#fonds).
  * Alle Texte stehen hier, die Seite selbst ist nur Gerüst.
- * Laufzeit wie im Einseiter für Entwickler. Die Fläche ist seit 11.12.2026 mit 450–750 m² weiter gefasst als dort.
+ * Fläche und Laufzeit wie im Einseiter für Entwickler.
  */
 
 export const POOLS_START = "/pools";
@@ -218,7 +218,10 @@ export const poolsSeiten: PoolsSeite[] = [
       { titel: "Erstgespräch", text: "Becken, Haus und Ziele." },
       { titel: "Bestandsaufnahme", text: "Becken und Technik vor Ort ansehen." },
       { titel: "Angebot", text: "Miete, Laufzeit und Zeiten für Ihr Haus." },
-      { titel: "Neustart", text: "Technik instand setzen und Anlage prüfen." },
+      {
+        titel: "Neustart",
+        text: "Technik instand setzen und Anlage prüfen. Umfang und Kosten der Instandsetzung stimmen wir im Angebot ab.",
+      },
       { titel: "Kursbetrieb", text: "SWIM1 startet die Kurse, Sie erhalten die Miete." },
     ],
     kontaktTitel: "Ihr Becken als Einnahmequelle?",

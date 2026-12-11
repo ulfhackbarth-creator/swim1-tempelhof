@@ -215,15 +215,28 @@ const KopfBilder = () => {
   );
 };
 
+/** Beschreibung für Suchmaschinen und Link-Vorschau. */
+const BESCHREIBUNG =
+  "SWIM1 Berlin entwickelt modulare Bädertechnik für Lehr- und Therapiebäder: Becken, Wasseraufbereitung, Heizung, Wärmerückgewinnung und Lüftung als ein System.";
+
 const Baedertechnik = () => (
   <div className="min-h-screen md:hyphens-manual">
     <Helmet>
       <title>Technik &amp; Engineering für Lehr- und Therapiebäder | SWIM1</title>
-      <meta
-        name="description"
-        content="SWIM1 Berlin entwickelt modulare Bädertechnik für Lehr- und Therapiebäder: Becken, Wasseraufbereitung, Heizung, Wärmerückgewinnung und Lüftung als ein System."
-      />
+      <meta name="description" content={BESCHREIBUNG} />
       <link rel="canonical" href="https://swim1.de/pools/technik" />
+      {/* Link-Vorschau (WhatsApp, LinkedIn, Mail): eigener Titel, Text und Bild statt der Angaben der Startseite. */}
+      <meta property="og:title" content="Technik & Engineering für Lehr- und Therapiebäder | SWIM1" />
+      <meta property="og:description" content={BESCHREIBUNG} />
+      <meta property="og:url" content="https://swim1.de/pools/technik" />
+      <meta property="og:image" content={`https://swim1.de${technikraum}`} />
+      <meta
+        property="og:image:alt"
+        content="Visualisierung eines Technikraums mit Filterkesseln, Pumpen und Dosiertechnik"
+      />
+      <meta name="twitter:title" content="Technik & Engineering für Lehr- und Therapiebäder | SWIM1" />
+      <meta name="twitter:description" content={BESCHREIBUNG} />
+      <meta name="twitter:image" content={`https://swim1.de${technikraum}`} />
     </Helmet>
     <PoolsHeader />
 

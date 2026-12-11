@@ -10,6 +10,10 @@ import { POOLS_START, POOLS_TECHNIK, poolsSeiten } from "@/data/poolsData";
 import { GOOGLE_STAND, googleGesamt } from "@/data/testimonialData";
 import schwimmkursKinder from "@/assets/pools/schwimmkurs-kinder.jpg";
 
+/** Satz unter der Überschrift, zugleich Beschreibung für Suchmaschinen und Link-Vorschau. */
+const EINLEITUNG =
+  "SWIM1 mietet Wasserzeiten und ganze Bäder, bringt stillgelegte Becken zurück in Betrieb und zieht als Ankermieter in neue Objekte und Schwimmhallen ein.";
+
 /** Zahlen, die schon auf der Seite der Schwimmschule stehen. Die Google-Angabe kommt aus derselben Quelle wie dort. */
 const erfahrung = [
   { wert: "5", text: "Schwimmschul-Standorte in Berlin unter der Marke WellenFlitzer" },
@@ -60,18 +64,24 @@ const PoolsUebersicht = () => {
     <div className="min-h-screen md:hyphens-manual">
       <Helmet>
         <title>Für Bäder und Immobilien: Betrieb, Kurse und Technik | SWIM1</title>
-        <meta
-          name="description"
-          content="SWIM1 mietet Wasserzeiten, übernimmt den Betrieb ganzer Bäder, nimmt stillgelegte Becken wieder in Betrieb und zieht als Ankermieter in neue Projekte ein."
-        />
+        <meta name="description" content={EINLEITUNG} />
         <link rel="canonical" href="https://swim1.de/pools" />
+        {/* Link-Vorschau (WhatsApp, LinkedIn, Mail): eigener Titel, Text und Bild statt der Angaben der Startseite. */}
+        <meta property="og:title" content="Für Bäder und Immobilien | SWIM1" />
+        <meta property="og:description" content={EINLEITUNG} />
+        <meta property="og:url" content="https://swim1.de/pools" />
+        <meta property="og:image" content={`https://swim1.de${schwimmkursKinder}`} />
+        <meta property="og:image:alt" content="Trainerin im Wasser mit einem Kind an einer gelben Schwimmnudel" />
+        <meta name="twitter:title" content="Für Bäder und Immobilien | SWIM1" />
+        <meta name="twitter:description" content={EINLEITUNG} />
+        <meta name="twitter:image" content={`https://swim1.de${schwimmkursKinder}`} />
       </Helmet>
       <PoolsHeader />
 
       <PoolsHero
         kicker="Für Bäder und Immobilien"
-        h1="Ihr Becken, unser Betrieb."
-        einleitung="SWIM1 mietet Wasserzeiten, übernimmt den Betrieb ganzer Bäder, nimmt stillgelegte Becken wieder in Betrieb und zieht als Ankermieter in neue Projekte ein."
+        h1="Ein Betreiber für Ihr Becken, Ihre Fläche, Ihre Halle."
+        einleitung={EINLEITUNG}
         haken={[
           "Kurse vom Babyschwimmen bis zum Reha-Sport",
           "Ein fester Ansprechpartner",

@@ -37,11 +37,16 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      {/* Standard-Beschreibung für Seiten ohne eigene. Gleicher Text wie in index.html; Seiten mit eigener Beschreibung überschreiben ihn. */}
+      {/* Standard-Beschreibung und Link-Vorschau für Seiten ohne eigene. Gleiche Texte wie in index.html; Seiten mit eigenen Angaben überschreiben sie. */}
       <Helmet>
         <meta
           name="description"
           content="Premium Schwimmschule in Berlin. Vom Seepferdchen bis zur perfekten Kraultechnik. Kleine Gruppen, warmes Wasser."
+        />
+        <meta property="og:title" content="SWIM1 Schwimmschule | Schwimmkurse für Kinder & Erwachsene" />
+        <meta
+          property="og:description"
+          content="Premium Schwimmschule in Berlin. Vom Seepferdchen bis zur perfekten Kraultechnik."
         />
       </Helmet>
       <BrowserRouter>
