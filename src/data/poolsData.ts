@@ -77,11 +77,21 @@ const hinweisEinseiter =
 export const poolsRollen = {
   eigentuemer: {
     titel: "Sie bauen und vermieten",
-    punkte: ["Rohbau und Becken", "Wasseraufbereitung und Lüftung", "Haustechnik und Sanitär", "Refinanzierung über eine langfristige Miete"],
+    punkte: [
+      "Rohbau und Becken",
+      "Wasseraufbereitung und Lüftung",
+      "Haustechnik und Sanitär",
+      "Refinanzierung über eine langfristige Miete",
+    ],
   },
   swim1: {
     titel: "SWIM1 stattet aus und betreibt",
-    punkte: ["Ausstattung und Personal", "Kursprogramm und Marke", "Digitale Buchung und Wartelisten", "Betrieb an sieben Tagen"],
+    punkte: [
+      "Ausstattung und Personal",
+      "Kursprogramm und Marke",
+      "Digitale Buchung und Wartelisten",
+      "Betrieb an sieben Tagen",
+    ],
   },
 };
 
@@ -108,12 +118,20 @@ export const poolsSeiten: PoolsSeite[] = [
       {
         titel: "Wasserzeiten mieten",
         text: "Wir mieten feste Zeitfenster in Ihrem Bad, stundenweise und regelmäßig. Ihr Betrieb läuft weiter wie bisher.",
-        punkte: ["Feste Zeiten pro Woche", "Eigene Trainer, eigene Buchung", "Auch einzelne Nachmittage oder Wochenenden"],
+        punkte: [
+          "Feste Zeiten pro Woche",
+          "Eigene Trainer, eigene Buchung",
+          "Auch einzelne Nachmittage oder Wochenenden",
+        ],
       },
       {
         titel: "Betrieb komplett übernehmen",
         text: "Wir übernehmen den gesamten Betrieb mit unserem Betriebs- und Kursmodell. Sie haben einen festen Ansprechpartner.",
-        punkte: ["Kursplanung, Trainerteam und Badeaufsicht", "Digitale Buchung und Wartelisten", "Untervermietung an Ihre Bestandsmieter möglich"],
+        punkte: [
+          "Kursplanung, Trainerteam und Badeaufsicht",
+          "Digitale Buchung und Wartelisten",
+          "Untervermietung an Ihre Bestandsmieter möglich",
+        ],
       },
       {
         titel: "Kurse für jede Zielgruppe",
@@ -160,12 +178,20 @@ export const poolsSeiten: PoolsSeite[] = [
       {
         titel: "Private und stillgelegte Bäder",
         text: "Wir nehmen Becken wieder in Betrieb, die lange nicht genutzt wurden. Am Anfang steht die Bestandsaufnahme.",
-        punkte: ["Becken, Wasseraufbereitung und Lüftung prüfen", "Aufwand für den Neustart einschätzen", "Betriebskonzept für das Bad"],
+        punkte: [
+          "Becken, Wasseraufbereitung und Lüftung prüfen",
+          "Aufwand für den Neustart einschätzen",
+          "Betriebskonzept für das Bad",
+        ],
       },
       {
         titel: "Bäder in Pflegeheimen und Krankenhäusern",
         text: "Bewegungs- und Therapiebäder, die im Alltag des Hauses wenig genutzt werden, öffnen wir für Kurse.",
-        punkte: ["Kurse im warmen Wasser", "Zeiten für Ihr Haus bleiben möglich", "Ein fester Ansprechpartner für den Betrieb"],
+        punkte: [
+          "Kurse im warmen Wasser",
+          "Zeiten für Ihr Haus bleiben möglich",
+          "Ein fester Ansprechpartner für den Betrieb",
+        ],
       },
       {
         titel: "Technik erneuern",
@@ -215,13 +241,21 @@ export const poolsSeiten: PoolsSeite[] = [
       {
         titel: "Becken ins Objekt integrieren",
         text: "Ein Lehrschwimmbad passt in Bestandsflächen und in Neubauten. Wir bringen die Anforderungen früh in Ihre Planung ein.",
-        punkte: ["Bestand umnutzen, zum Beispiel frühere Handelsflächen", "Im Neubau von Anfang an einplanen", "Fläche, Lasten und Technik früh klären"],
+        punkte: [
+          "Bestand umnutzen, zum Beispiel frühere Handelsflächen",
+          "Im Neubau von Anfang an einplanen",
+          "Fläche, Lasten und Technik früh klären",
+        ],
         link: { label: "Zu Technik & Engineering", to: POOLS_TECHNIK },
       },
       {
         titel: "SWIM1 als Ankermieter",
         text: "SWIM1 bindet sich für 15 bis 20 Jahre an den Standort. Der Ausbau refinanziert sich über die Miete: ein zusätzlicher Ertrag für Ihr Projekt.",
-        punkte: ["Feste Laufzeit plus Optionen", "Ein eingebautes Bad zieht nicht weiter", "Betrieb, Ausstattung, Marke und Kursbuchung von SWIM1"],
+        punkte: [
+          "Feste Laufzeit plus Optionen",
+          "Ein eingebautes Bad zieht nicht weiter",
+          "Betrieb, Ausstattung, Marke und Kursbuchung von SWIM1",
+        ],
       },
     ],
     rollen: true,
@@ -231,7 +265,10 @@ export const poolsSeiten: PoolsSeite[] = [
       { titel: "Frequenz an sieben Tagen", text: "Familien kommen jede Woche wieder." },
       { titel: "Langer Mieter, hohe Bindung", text: "Ein eingebautes Bad zieht nicht nach fünf Jahren weiter." },
       { titel: "Alleinstellung im Quartier", text: "Wasserflächen sind knapp, Schwimmkurse gefragt." },
-      { titel: "Mehrwert fürs ganze Haus", text: "Das Bad stärkt Wohnen, Gesundheit und Nahversorgung unter einem Dach." },
+      {
+        titel: "Mehrwert fürs ganze Haus",
+        text: "Das Bad stärkt Wohnen, Gesundheit und Nahversorgung unter einem Dach.",
+      },
     ],
     schritte: schritteProjekt,
     hinweis: hinweisEinseiter,
@@ -245,42 +282,69 @@ export const poolsSeiten: PoolsSeite[] = [
     nav: "Fonds & Investoren",
     navKurz: "Fonds",
     zielgruppe: "Fonds & Investoren",
-    stichwort: "Langfristiger Betrieb",
-    satz: "Wir mieten langfristig und betreiben das Bad in Ihrer Immobilie.",
-    ueberschrift: "Ein Betreiber, der bleibt.",
+    stichwort: "Hallenbau & Rendite",
+    satz: "Sie bauen mit Partnern neue Schwimmhallen, wir mieten langfristig und betreiben sie.",
+    ueberschrift: "Rendite aus einem Betrieb, der läuft.",
     einleitung:
-      "Für Fonds und Investoren, die eigene Immobilien bauen: SWIM1 mietet langfristig, betreibt das Lehrschwimmbad und bewirtschaftet es als fester Partner.",
+      "Für Fonds und Investoren: Sie bauen mit Partnern neue Schwimmhallen, SWIM1 mietet sie für 15 bis 20 Jahre und betreibt sie. Die Rendite trägt ein Kursmodell, das unter der Marke WellenFlitzer an fünf Standorten in Berlin läuft, und eine Nachfrage, die bleibt.",
     bild: {
       src: tempelhofUebersicht,
       alt: "Visualisierung der geplanten Anlage in Berlin-Tempelhof von oben: Becken, Umkleiden und Technikraum mit Filtern",
       unterschrift: "Visualisierung: geplante Anlage in Berlin-Tempelhof",
     },
-    angeboteText: "Ein Mieter und Betreiber für die ganze Laufzeit.",
-    eckwerte,
+    angeboteText: "Neue Hallen, ein Mieter für die ganze Laufzeit.",
+    // Quelle der Prozentzahl: DLRG/forsa-Umfrage zur Schwimmfähigkeit 2022 (Anteil der Kinder im Grundschulalter ohne Schwimmfähigkeit).
+    eckwerte: [
+      { wert: "15–20 Jahre", text: "feste Mietlaufzeit plus Optionen" },
+      { wert: "5 Standorte", text: "laufen heute in Berlin (WellenFlitzer)" },
+      { wert: "20 %", text: "der Kinder im Grundschulalter können nicht schwimmen (DLRG/forsa 2022)" },
+    ],
     angebote: [
       {
-        titel: "Bad in der eigenen Immobilie",
-        text: "Sie investieren in den Bau Ihrer Immobilie. Das Lehrschwimmbad wird Teil des Objekts und refinanziert sich über eine langfristige Miete.",
-        punkte: ["450 bis 550 m² im Erd- oder Untergeschoss", "Im Neubau oder im Bestand", "Anforderungen früh in der Planung"],
+        titel: "Hallenbau mit Partnern",
+        text: "Sie investieren in eine neue Schwimmhalle, als eigenes Gebäude oder als Teil eines Objekts. Planung und Technik entstehen mit Partnern, SWIM1 bringt die Anforderungen aus dem Betrieb von Anfang an ein.",
+        punkte: [
+          "Eigene Halle oder Bad im Objekt",
+          "450 bis 550 m² je Lehrschwimmbad",
+          "Betriebsanforderungen ab der ersten Planung",
+        ],
+        link: { label: "Zu Technik & Engineering", to: POOLS_TECHNIK },
       },
       {
-        titel: "Langfristiger Betrieb",
-        text: "SWIM1 bindet sich für 15 bis 20 Jahre an den Standort und betreibt das Bad an sieben Tagen in der Woche.",
-        punkte: ["Feste Laufzeit plus Optionen", "Ein Partner für Miete und Betrieb", "Team, Kursprogramm und Buchung von SWIM1"],
+        titel: "Rendite aus der Miete",
+        text: "SWIM1 mietet die Halle für 15 bis 20 Jahre und betreibt sie an sieben Tagen in der Woche. Sie erhalten die Miete, Betrieb und Personal liegen bei uns.",
+        punkte: [
+          "Feste Laufzeit plus Optionen",
+          "Ein Mieter für das ganze Bad",
+          "Team, Kursprogramm und Buchung von SWIM1",
+        ],
       },
     ],
     rollen: true,
-    vorteileTitel: "Was Sie als Eigentümer davon haben.",
-    vorteileText: "Ein Mieter mit langer Bindung an den Standort.",
+    vorteileTitel: "Was die Rendite trägt.",
+    vorteileText: "Ein bewährtes Modell, eine Nachfrage, die bleibt, und ein Mieter mit langer Bindung.",
+    // Quelle der Bäderzahl: DGfdB, 6.717 Bäder im Jahr 2000, 5.967 im Jahr 2020.
     vorteile: [
-      { titel: "Lange feste Laufzeit", text: "15 bis 20 Jahre, dazu Optionen." },
-      { titel: "Hohe Bindung", text: "Ein eingebautes Bad zieht nicht nach fünf Jahren weiter." },
-      { titel: "Frequenz für das Objekt", text: "Kurse an sieben Tagen, Familien kommen jede Woche wieder." },
-      { titel: "Wiederholbar", text: "Dasselbe Konzept passt an weitere Standorte." },
+      {
+        titel: "Bewährtes Betriebsmodell",
+        text: "Kursprogramm, Team und Buchung laufen heute an fünf Standorten in Berlin.",
+      },
+      {
+        titel: "Nachfrage, die bleibt",
+        text: "Von 2000 bis 2020 sind rund 750 Bäder weggefallen (DGfdB), Kursplätze sind knapp.",
+      },
+      {
+        titel: "Lange feste Laufzeit",
+        text: "15 bis 20 Jahre, dazu Optionen. Ein eingebautes Bad zieht nicht nach fünf Jahren weiter.",
+      },
+      {
+        titel: "Wiederholbar",
+        text: "Dasselbe Konzept passt an weitere Standorte, ein Partner für das ganze Portfolio.",
+      },
     ],
     schritte: schritteProjekt,
     hinweis: hinweisEinseiter,
-    kontaktTitel: "Ein Bad in Ihrem Portfolio?",
+    kontaktTitel: "Eine Schwimmhalle für Ihr Portfolio?",
     kontaktText: "Im ersten Gespräch klären wir Objekt, Lage und Zeitplan.",
   },
 ];

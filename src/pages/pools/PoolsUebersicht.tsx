@@ -8,7 +8,7 @@ import { PoolsHeader, PoolsHero, PoolsKontakt } from "@/components/pools/PoolsBa
 import PoolsDetail from "@/components/pools/PoolsDetail";
 import { POOLS_START, POOLS_TECHNIK, poolsSeiten } from "@/data/poolsData";
 import { GOOGLE_STAND, googleGesamt } from "@/data/testimonialData";
-import beckenKarlshorst from "@/assets/standorte/becken-berlin-karlshorst.jpg";
+import schwimmkursKinder from "@/assets/pools/schwimmkurs-kinder.jpg";
 
 /** Zahlen, die schon auf der Seite der Schwimmschule stehen. Die Google-Angabe kommt aus derselben Quelle wie dort. */
 const erfahrung = [
@@ -72,11 +72,15 @@ const PoolsUebersicht = () => {
         kicker="Für Bäder und Immobilien"
         h1="Ihr Becken, unser Betrieb."
         einleitung="SWIM1 mietet Wasserzeiten, übernimmt den Betrieb ganzer Bäder, nimmt stillgelegte Becken wieder in Betrieb und zieht als Ankermieter in neue Projekte ein."
-        haken={["Kurse vom Babyschwimmen bis zum Reha-Sport", "Ein fester Ansprechpartner", "Fünf Schwimmschul-Standorte in Berlin (WellenFlitzer)"]}
+        haken={[
+          "Kurse vom Babyschwimmen bis zum Reha-Sport",
+          "Ein fester Ansprechpartner",
+          "Fünf Schwimmschul-Standorte in Berlin (WellenFlitzer)",
+        ]}
         bild={{
-          src: beckenKarlshorst,
-          alt: "Schwimmbecken mit Fensterfront und gemalter Himmelsdecke am Standort Berlin-Karlshorst",
-          unterschrift: "Becken am Standort Berlin-Karlshorst",
+          src: schwimmkursKinder,
+          alt: "Trainerin im Wasser mit einem Kind, das sich an einer gelben Schwimmnudel festhält",
+          unterschrift: "Schwimmkurs für Kinder",
         }}
         sprung={{ href: "#zielgruppen", label: "Was passt zu Ihnen" }}
       />
@@ -85,8 +89,12 @@ const PoolsUebersicht = () => {
       <section id="zielgruppen" className="py-16 md:py-24 bg-white scroll-mt-4">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div {...einblenden} className="max-w-2xl mb-10 md:mb-14">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4">Die passende Lösung für Sie.</h2>
-            <p className="text-slate-600 text-lg leading-relaxed">Wählen Sie, was auf Sie zutrifft. Ein Klick zeigt die Details direkt darunter.</p>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+              Die passende Lösung für Sie.
+            </h2>
+            <p className="text-slate-600 text-lg leading-relaxed">
+              Wählen Sie, was auf Sie zutrifft. Ein Klick zeigt die Details direkt darunter.
+            </p>
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5">
@@ -122,14 +130,18 @@ const PoolsUebersicht = () => {
                     <span className="mb-4 mt-4 block h-1.5 w-12 rounded-full bg-[#C6FF00]" />
                     <p
                       className={`mb-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
-                        aktiv ? "text-[#C6FF00]" : "text-[#19566B] group-hover:text-[#C6FF00] group-focus-visible:text-[#C6FF00]"
+                        aktiv
+                          ? "text-[#C6FF00]"
+                          : "text-[#19566B] group-hover:text-[#C6FF00] group-focus-visible:text-[#C6FF00]"
                       }`}
                     >
                       {s.stichwort}
                     </p>
                     <p
                       className={`leading-relaxed transition-colors ${
-                        aktiv ? "text-white/85" : "text-slate-700 group-hover:text-white/85 group-focus-visible:text-white/85"
+                        aktiv
+                          ? "text-white/85"
+                          : "text-slate-700 group-hover:text-white/85 group-focus-visible:text-white/85"
                       }`}
                     >
                       {s.satz}
@@ -137,12 +149,21 @@ const PoolsUebersicht = () => {
                     <span className="mt-auto block pt-7">
                       <span className="flex items-center justify-between rounded-full bg-[#C6FF00] px-5 py-3 text-sm font-semibold text-[#0C2D48]">
                         {aktiv ? "Details schließen" : "Details ansehen"}
-                        {aktiv ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />}
+                        {aktiv ? (
+                          <ArrowUp className="h-4 w-4" />
+                        ) : (
+                          <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                        )}
                       </span>
                     </span>
                   </Link>
                   {/* Kleine Spitze: verbindet die gewählte Box mit den Details darunter. */}
-                  {aktiv && <span className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-[#0C2D48]" aria-hidden="true" />}
+                  {aktiv && (
+                    <span
+                      className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-[#0C2D48]"
+                      aria-hidden="true"
+                    />
+                  )}
                 </motion.div>
               );
             })}
@@ -171,7 +192,9 @@ const PoolsUebersicht = () => {
       <section className="py-16 md:py-24 bg-[#0C2D48]">
         <div className="max-w-6xl mx-auto px-6">
           <motion.div {...einblenden} className="max-w-2xl mb-10 md:mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">Erfahrung aus dem laufenden Betrieb.</h2>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
+              Erfahrung aus dem laufenden Betrieb.
+            </h2>
             <p className="text-white/80 text-lg leading-relaxed">
               Unsere Kurse laufen heute an fünf Standorten in Berlin. Die ersten Standorte unter der Marke SWIM1 sind in
               Planung.
@@ -191,7 +214,11 @@ const PoolsUebersicht = () => {
             ))}
           </div>
           <motion.div {...einblenden} className="mt-8">
-            <Link to="/standorte" onClick={nachOben} className="inline-flex items-center gap-2 font-semibold text-white hover:underline">
+            <Link
+              to="/standorte"
+              onClick={nachOben}
+              className="inline-flex items-center gap-2 font-semibold text-white hover:underline"
+            >
               Alle Standorte ansehen <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
@@ -199,7 +226,10 @@ const PoolsUebersicht = () => {
       </section>
 
       <div className="pt-16 md:pt-24 bg-white" />
-      <PoolsKontakt titel="Becken, Fläche oder Projekt?" text="Im ersten Gespräch klären wir, welcher Weg zu Ihnen passt." />
+      <PoolsKontakt
+        titel="Becken, Fläche oder Projekt?"
+        text="Im ersten Gespräch klären wir, welcher Weg zu Ihnen passt."
+      />
 
       <HomeFooter />
     </div>
