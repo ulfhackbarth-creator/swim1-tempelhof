@@ -150,7 +150,9 @@ const Nachfolge = () => {
                     <span className="mb-4 mt-4 block h-1.5 w-12 rounded-full bg-[#C6FF00]" />
                     <p
                       className={`leading-relaxed transition-colors ${
-                        aktiv ? "text-white/85" : "text-slate-700 group-hover:text-white/85 group-focus-visible:text-white/85"
+                        aktiv
+                          ? "text-white/85"
+                          : "text-slate-700 group-hover:text-white/85 group-focus-visible:text-white/85"
                       }`}
                     >
                       {t.satz}
@@ -158,11 +160,20 @@ const Nachfolge = () => {
                     <span className="mt-auto block pt-7">
                       <span className="flex items-center justify-between rounded-full bg-[#C6FF00] px-5 py-3 text-sm font-semibold text-[#0C2D48]">
                         {aktiv ? "Schließen" : "Mehr dazu"}
-                        {aktiv ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />}
+                        {aktiv ? (
+                          <ArrowUp className="h-4 w-4" />
+                        ) : (
+                          <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                        )}
                       </span>
                     </span>
                   </Link>
-                  {aktiv && <span className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-[#0C2D48]" aria-hidden="true" />}
+                  {aktiv && (
+                    <span
+                      className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-[#0C2D48]"
+                      aria-hidden="true"
+                    />
+                  )}
                 </motion.div>
               );
             })}
@@ -181,11 +192,16 @@ const Nachfolge = () => {
                   <h3 className="max-w-3xl text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight text-white">
                     {gewaehlt.ueberschrift}
                   </h3>
-                  <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-white/85">{gewaehlt.einleitung}</p>
+                  <p className="mt-4 max-w-2xl text-base md:text-lg leading-relaxed text-white/85">
+                    {gewaehlt.einleitung}
+                  </p>
                 </div>
-                <div className="space-y-8 px-5 py-8 sm:px-8 md:px-10 md:py-10">
-                  {gewaehlt.punkte && (
-                    <ul className={`grid grid-cols-1 gap-4 lg:gap-5 ${gewaehlt.punkte.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+                {/* Der Ansprechpartner steht nur einmal, im eigenen Abschnitt am Ende der Seite, nicht in jeder Antwort. */}
+                {gewaehlt.punkte && (
+                  <div className="px-5 py-8 sm:px-8 md:px-10 md:py-10">
+                    <ul
+                      className={`grid grid-cols-1 gap-4 lg:gap-5 ${gewaehlt.punkte.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}
+                    >
                       {gewaehlt.punkte.map((p) => (
                         <li key={p} className="flex items-start gap-3 rounded-2xl bg-secondary/60 p-5 text-slate-800">
                           <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-[#19566B]" strokeWidth={2.5} />
@@ -193,33 +209,8 @@ const Nachfolge = () => {
                         </li>
                       ))}
                     </ul>
-                  )}
-                  <div className="flex flex-col gap-5 rounded-2xl bg-[#0C2D48] px-5 py-6 md:flex-row md:items-center md:justify-between md:px-8">
-                    <div className="flex items-center gap-4">
-                      <img
-                        src={ansprechpartner.bild}
-                        alt={ansprechpartner.name}
-                        width={56}
-                        height={56}
-                        className="h-14 w-14 flex-shrink-0 rounded-full object-cover ring-2 ring-white/20"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <div>
-                        <p className="text-xl font-bold tracking-tight text-white">{nachfolgeKontakt.titel}</p>
-                        <p className="mt-1 text-white/80">
-                          {ansprechpartner.name} · {nachfolgeKontakt.kurz}
-                        </p>
-                      </div>
-                    </div>
-                    <a
-                      href={NACHFOLGE_KONTAKT}
-                      className="inline-flex flex-shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#C6FF00] px-5 py-3 font-semibold sm:px-6 text-[#0C2D48] transition-colors hover:bg-[#B0E000]"
-                    >
-                      {nachfolgeKontakt.knopf} <ArrowRight className="h-4 w-4" />
-                    </a>
                   </div>
-                </div>
+                )}
               </motion.div>
             )}
           </div>
@@ -245,7 +236,9 @@ const Nachfolge = () => {
                   <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#0C2D48] font-bold text-[#C6FF00]">
                     {i + 1}
                   </span>
-                  {i < nachfolgeSchritte.length - 1 && <span className="ml-4 hidden h-px flex-1 bg-slate-300 lg:block" />}
+                  {i < nachfolgeSchritte.length - 1 && (
+                    <span className="ml-4 hidden h-px flex-1 bg-slate-300 lg:block" />
+                  )}
                 </div>
                 <div>
                   <h3 className="mb-1 font-bold text-slate-900">{schritt.titel}</h3>
@@ -278,7 +271,11 @@ const Nachfolge = () => {
             ))}
           </div>
           <motion.div {...einblenden} className="mt-8">
-            <Link to="/standorte" onClick={nachOben} className="inline-flex items-center gap-2 font-semibold text-white hover:underline">
+            <Link
+              to="/standorte"
+              onClick={nachOben}
+              className="inline-flex items-center gap-2 font-semibold text-white hover:underline"
+            >
               Alle Standorte ansehen <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
@@ -298,8 +295,12 @@ const Nachfolge = () => {
                 value={`frage-${i}`}
                 className="rounded-2xl border-2 border-slate-200 px-6 data-[state=open]:border-[#0C2D48]"
               >
-                <AccordionTrigger className="text-left text-lg font-semibold text-slate-900 hover:no-underline py-5">{f.frage}</AccordionTrigger>
-                <AccordionContent className="pb-5 text-base leading-relaxed text-slate-600">{f.antwort}</AccordionContent>
+                <AccordionTrigger className="text-left text-lg font-semibold text-slate-900 hover:no-underline py-5">
+                  {f.frage}
+                </AccordionTrigger>
+                <AccordionContent className="pb-5 text-base leading-relaxed text-slate-600">
+                  {f.antwort}
+                </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
@@ -309,10 +310,15 @@ const Nachfolge = () => {
       {/* ─── ANSPRECHPARTNER ─── */}
       <section id="kontakt" className="pb-16 md:pb-24 bg-white scroll-mt-4">
         <div className="max-w-6xl mx-auto px-6">
-          <motion.div {...einblenden} className="rounded-[2rem] bg-gradient-water px-6 py-10 sm:px-10 md:px-14 md:py-16">
+          <motion.div
+            {...einblenden}
+            className="rounded-[2rem] bg-gradient-water px-6 py-10 sm:px-10 md:px-14 md:py-16"
+          >
             <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto] md:items-end md:gap-10">
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">{nachfolgeKontakt.titel}</h2>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">
+                  {nachfolgeKontakt.titel}
+                </h2>
                 <p className="max-w-xl text-lg leading-relaxed text-white/85">{nachfolgeKontakt.text}</p>
                 <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
                   <img
@@ -327,7 +333,10 @@ const Nachfolge = () => {
                   <div className="min-w-0">
                     <p className="text-xl font-bold tracking-tight text-white">{ansprechpartner.name}</p>
                     <p className="text-white/75">{ansprechpartner.aufgabe}</p>
-                    <a href={NACHFOLGE_KONTAKT} className="mt-1 inline-block break-words font-semibold text-[#C6FF00] hover:underline">
+                    <a
+                      href={NACHFOLGE_KONTAKT}
+                      className="mt-1 inline-block break-words font-semibold text-[#C6FF00] hover:underline"
+                    >
                       {ansprechpartner.mail}
                     </a>
                   </div>
