@@ -28,6 +28,8 @@ import Kontakt from "./pages/Kontakt";
 import Baedertechnik from "./pages/Baedertechnik";
 import PoolsUebersicht from "./pages/pools/PoolsUebersicht";
 import { POOLS_START, POOLS_TECHNIK } from "./data/poolsData";
+import Nachfolge from "./pages/Nachfolge";
+import { NACHFOLGE_START } from "./data/nachfolgeData";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -90,6 +92,8 @@ const App = () => (
           {/* Bereich „Für Bäder und Immobilien“: Übersicht mit den vier Zielgruppen (Anker, z. B. /pools#fonds) und Technik – Texte in src/data/poolsData.ts */}
           <Route path={POOLS_START} element={<PoolsUebersicht />} />
           <Route path={POOLS_TECHNIK} element={<Baedertechnik />} />
+          {/* Landingpage für Inhaber von Schwimmschulen, die eine Nachfolge suchen – Texte in src/data/nachfolgeData.ts */}
+          <Route path={NACHFOLGE_START} element={<Nachfolge />} />
           {/* Frühere Adresse der Technikseite */}
           <Route path="/baedertechnik" element={<Navigate to={POOLS_TECHNIK} replace />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
