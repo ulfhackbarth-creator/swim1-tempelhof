@@ -14,6 +14,7 @@ import {
   ChevronDown,
   Gauge,
   Building2,
+  Handshake,
 } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import StandortDropdown from "@/components/StandortDropdown";
@@ -46,6 +47,7 @@ const menuLinks = [
   { label: "Über uns", href: "/ueber-uns", Icon: Users },
   { label: "Für Bäder & Immobilien", href: "/pools", Icon: Building2 },
   { label: "Technik & Engineering", href: "/pools/technik", Icon: Gauge },
+  { label: "Nachfolge für Schwimmschulen", href: "/nachfolge", Icon: Handshake },
   { label: "FAQ", href: "/faq", Icon: HelpCircle },
   { label: "Kontakt", href: "/kontakt", Icon: Mail },
 ];
